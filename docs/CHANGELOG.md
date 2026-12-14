@@ -176,7 +176,7 @@
   - `memory/progress.md` (+1 / -1)
   - `docs/CHANGELOG.md`、`context/2026/12/14/23-50-46/对话.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`0ad8dbd docs: 记录按课程语法边界改写字号切换脚本的任务`
 
 ---
 
