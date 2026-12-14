@@ -100,3 +100,19 @@
 
 ---
 
+## [2026-12-14 23:35] 推送首页配套的样式表改动
+
+- **需求/问题描述**：
+  > 用户明确要求把本地 `Html/css/style.css` 中为首页新增的 63 行改动提交并推送。
+
+- **实际实现的功能与改动**：
+  - [推送]：`Html/css/style.css` 已被跟踪但所在目录被 `.gitignore` 忽略，用 `git add -f` 只暂存该文件；`Html/index.html`、`Html/js/home.js`、`Html/images/usage-growth.svg` 不在本次授权范围内，仍只在本地。
+  - [测试/验证]：提交前检查暂存清单只有该文件，搜索 key、secret、token、password 无匹配；改动内容已在上一条记录中通过浏览器检查。
+
+- **涉及文件**：
+  - `Html/css/style.css` (+63 / -0)
+
+- **Git 提交**：`4190455 feat: 样式表加入首页用户规模展示区与 main 大字阅读规则`
+
+---
+
