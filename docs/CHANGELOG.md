@@ -157,7 +157,7 @@
   - `memory/verify.md` (+2)、`memory/gotchas.md` (+1)、`memory/progress.md` (+2)
   - `docs/CHANGELOG.md`、`context/2026/12/14/23-47-50/对话.md`（归档中的完整源码代码块以说明代替，源码只保留在本地）
 
-- **Git 提交**：待提交
+- **Git 提交**：`d75a749 docs: 记录按课程语法边界重构场景筛选脚本的任务`
 
 ---
 
