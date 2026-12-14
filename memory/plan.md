@@ -23,8 +23,11 @@
 - 框架：.container .site-header .header-inner .site-logo(.logo-name .logo-sub) nav.main-nav(ul > li > a.current) .font-toggle .site-footer
 - 首页：.page-hero .hero-inner .hero-text .hero-kicker .hero-title .hero-lead .hero-actions .hero-stamp(.stamp-ring .stamp-inner .stamp-word)
 - 通用：.section .section-title .section-intro .btn .btn-primary .btn-outline .panel mark
-- 卡片：.card-list .card .card-category .card-title .card-link .stamp + .stamp-safe/.stamp-check/.stamp-clue
-- 筛选：.filter-bar .filter-btn(.is-active) .empty-tip
+- 二级栏目页标题区：section.page-header > .container > p.breadcrumb + h1 + p.page-lead（通栏底线）
+- 卡片：.card-list .card .card-category .card-title .card-verify(内含 strong 小标题) .card-link .stamp + .stamp-safe/.stamp-check/.stamp-clue
+- 筛选：.filter-bar .filter-btn(.is-active) .result-count(内含 strong) .empty-tip
+- 重点案例导览：ol.case-nav > li > a > span > .case-title + .case-desc（CSS 计数器编号，宽屏两列）
+- 导航文字：首页、学习场景库、工具与边界、幻觉与核验、共学登记、关于本站（各页一致）
 - 表格：.table-wrap .data-table .level-safe/.level-check/.level-clue
 - 自查：.progress-text .progress .progress-bar .checklist .check-item(.is-done) .check-result
 - 表单：form.form .form-group .form-label .required .option-group .form-hint .form-actions .form-result

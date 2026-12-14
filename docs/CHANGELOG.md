@@ -116,3 +116,25 @@
 
 ---
 
+## [2026-12-14 23:42] 学习场景库 scenes.html 与场景筛选脚本
+
+- **需求/问题描述**：
+  > 延续已有视觉风格与 css/style.css，生成二级栏目页 scenes.html 和外部脚本 js/scenes.js：统一 header、inline-block 列表导航（“学习场景库”激活）、main、footer，禁用行内 style 与内联事件；6 个分类筛选按钮（全部、编程调试、文献查证、概念自测、笔记整理，加验证无匹配边界的“音频合成”）、当前匹配条数文字、动态列表容器、通往 4 个重点三级案例页的静态导览链接；scenes.js 定义 8 条大学生 AI 学习辅助场景的对象数组 sceneList（标题、所属分类、角标文字、场景摘要、核验要点、详情页链接），前 4 条链接到 pages/scene-code-debug、scene-lit-check、scene-concept-quiz、scene-note-struct，点击按钮按分类渲染带定位角标的卡片，无匹配时显示提示文字。
+
+- **实际实现的功能与改动**：
+  - [页面]：`Html/scenes.html` 页眉与首页一致（导航“学习场景库”带 `class="current"` 与 `aria-current="page"`，保留字号按钮并引用 `js/home.js`）；main 内依次为标题区（面包屑、h1、导语）、筛选区（角标含义说明、6 个 `button.filter-btn` 带 `data-category` 与 `aria-pressed`、`aria-live` 条数文字、`ul#scene-list`、`p.empty-tip`）、重点案例导览（`ol.case-nav` 4 个静态链接）；页脚保留三个占位符。
+  - [脚本]：`Html/js/scenes.js` 定义 `sceneList`（字段 title、category、badge、summary、checkPoint、detailUrl），四个分类各 2 条；前 4 条链接到指定的 4 个案例页，后 4 条链接到计划中的 tool-prompt-constraint、rule-service-labeling、rule-campus-academic、tool-privacy-safety。命名函数 `createTextElement`、`createSceneCard`、`renderScenes`、`setActiveButton`、`handleFilterClick`，用 `addEventListener("click", ...)` 绑定；卡片用 `textContent` 构建，角标文字通过 `stampClassMap` 映射到 stamp-safe/check/clue，未定义的角标文字直接抛出错误；无匹配时隐藏列表、显示提示文字。
+  - [导航]：`Html/index.html` 导航文字“学习场景”改为“学习场景库”，与新页面一致。
+  - [样式表]：`Html/css/style.css` 新增 `.page-header`、`.page-lead`、`.card .card-verify`、`.result-count`、`.case-nav` 系列规则，`main.large-text` 增加面包屑、筛选按钮、条数文字、导语、核验要点、导览说明的 em 字号。
+  - [测试/验证]：`node --check` 通过；HTML 与 JS 中无 `=>`、`onclick`、`style=`，页面无 `on*` 属性；样式表无 `url(`、`@import`、`http`。本地 http 服务器中逐个点击 6 个按钮：全部 8 条，四个分类各 2 条且角标类与链接正确，音频合成 0 条、列表隐藏、提示文字显示；真实鼠标点击“音频合成”“编程调试”结果一致；被点按钮唯一带 `is-active` 与 `aria-pressed="true"`；`.card` relative、`.stamp` absolute，角标不遮挡分类文字；字号按钮切换后摘要 15→16.875px、核验要点 14→15.75px、筛选按钮 13→14.625px，再点恢复；header/nav/main/footer 各 1 个，`.main-nav li` 为 inline-block，1280px 导航单行；375、768、1280px（含大字模式）无横向滚动、无元素超出视口；浏览器解析规则数 214 等于去注释后 `{` 数 214；无控制台错误。案例导览初版在 1280px 排成 3 列（4 项出现 3+1），最小列宽改为 420px 后宽屏 2 列、768px 及以下 1 列。pages/ 下 8 个页面尚未创建，卡片和导览链接暂时无法打开。未做截图视觉验证。
+
+- **涉及文件**：
+  - `Html/scenes.html` (+112)、`Html/js/scenes.js` (+153)、`Html/index.html` (+1 / -1)（仅本地，被 `.gitignore` 忽略）
+  - `Html/css/style.css` (+118 / -1，已被跟踪，本次修改按 Claude.md 第 11 节留在本地未提交)
+  - `memory/plan.md` (+5 / -2)、`memory/progress.md` (+4 / -3)、`memory/verify.md` (+8)
+  - `docs/CHANGELOG.md`、`context/2026/12/14/23-42-49/对话.md`
+
+- **Git 提交**：待提交
+
+---
+

@@ -26,3 +26,11 @@
 - `images/usage-growth.svg` 用 `<img>` 引用（HTML 中无 `<svg`），图内含两个数据占位符，`xmllint` 校验通过，浏览器加载 naturalWidth > 0。
 - 点击字号按钮：`main` 增减 `large-text`，按钮文字与 `aria-pressed` 同步，正文与卡片文字计算字号变大；再次点击恢复。
 - 375、768、1280px 视口无横向滚动。
+
+## 学习场景库
+
+- 导航当前项为“学习场景库”；无 `style=` 属性和 `on*` 属性。
+- 6 个筛选按钮依次为 全部、编程调试、文献查证、概念自测、笔记整理、音频合成；点击后只有被点按钮带 `is-active` 且 `aria-pressed="true"`。
+- 全部 8 条，四个分类各 2 条，音频合成 0 条：列表隐藏，`.empty-tip` 显示提示文字，条数文字显示 0。
+- 前 4 条卡片链接依次为 pages/scene-code-debug、scene-lit-check、scene-concept-quiz、scene-note-struct；重点案例导览含这 4 个静态链接。
+- 动态卡片 `.card` 为 relative、`.stamp` 为 absolute，角标不遮挡分类文字；大字模式下摘要、核验要点、筛选按钮、条数文字随 main 放大。
