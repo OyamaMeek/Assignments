@@ -134,7 +134,7 @@
   - `memory/plan.md` (+5 / -2)、`memory/progress.md` (+4 / -3)、`memory/verify.md` (+8)
   - `docs/CHANGELOG.md`、`context/2026/12/14/23-42-49/对话.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`11d8925 docs: 记录学习场景库页面与场景筛选脚本任务`
 
 ---
 
