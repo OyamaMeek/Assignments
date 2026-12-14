@@ -7,6 +7,8 @@
   - [x] 375/471/768/1280/1440 视口溢出检查与计算样式检查
   - [x] 同步更新 Design 画布 `project/Main.dc.html`（版本 1797261170-fcec）
 - [ ] 根目录 6 个页面 HTML
+  - [x] 首页 `Html/index.html` + `Html/js/home.js`（大字阅读切换）+ `Html/images/usage-growth.svg`（两期增长示意图，占位符待用户回填；2026-12-14 完成并通过浏览器检查）
+  - [ ] scenes.html、tools.html、verify.html、workshop.html、about.html（沿用首页的页眉、导航、页脚结构）
 - [ ] pages/ 8 个子页面 HTML
 - [ ] JavaScript：大字号切换、场景筛选、表格筛选、五步自查进度、表单校验
 - [ ] 全站离线双击打开检查

@@ -30,4 +30,5 @@
 - 表单：form.form .form-group .form-label .required .option-group .form-hint .form-actions .form-result
 - 文章：.breadcrumb .article .article-header .article-meta .callout .callout-warn .prompt-box .prompt-tag ol.step-list .compare .compare-good .compare-bad figure figcaption .related-links
 - 图表：figure.chart（内含 svg，配色读取 `--chart-*` 变量）
-- JS 状态类：.large-text（加在 html 上整体放大）、.is-hidden、.input-success/.input-error（输入框须位于 form.form 内）、.msg-success/.msg-error
+- 首页展示区：.trend-layout（左图右数字，≤768px 单列）.trend-figure .stat-list .card .stat-value（strong，避开 `.card p` 的字号）.trend-source
+- JS 状态类：.large-text（首页加在 main 上；`main.large-text` 另把 .hero-lead、卡片正文、figcaption 等 rem 字号改为 em 以便一起放大）、.is-hidden、.input-success/.input-error（输入框须位于 form.form 内）、.msg-success/.msg-error

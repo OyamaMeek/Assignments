@@ -14,6 +14,15 @@
 - `.page-hero` 计算值 `overflow: hidden`；背景含 `radial-gradient`。
 - `.card:hover` 的过渡属性包含 transform、border-color、background-color。
 
-## 页面阶段（待做）
+## 页面阶段
 
 - 每页引用正确的样式表相对路径；离线双击打开显示正常；导航当前项标记正确。
+- 语义结构含 header、nav（ul/li/a 链接 6 个根目录页面）、main、footer；页脚保留【姓名待填】【学号待填】【专业班级待填】。
+- JS 只用 function 命名函数与 addEventListener("click", ...)；`grep -nE "=>|onclick"` 在 HTML 与 JS 中无输出。
+
+## 首页
+
+- `{{REPORT_S3_NAME}}`、`{{REPORT_S3_DATA_1}}`、`{{REPORT_S3_DATA_2}}`、`{{REPORT_S3_ORG}}` 原样出现；来源外链原文为 `<a href="https://example.org/source-s3" target="_blank">{{REPORT_S3_ORG}}</a>`。
+- `images/usage-growth.svg` 用 `<img>` 引用（HTML 中无 `<svg`），图内含两个数据占位符，`xmllint` 校验通过，浏览器加载 naturalWidth > 0。
+- 点击字号按钮：`main` 增减 `large-text`，按钮文字与 `aria-pressed` 同步，正文与卡片文字计算字号变大；再次点击恢复。
+- 375、768、1280px 视口无横向滚动。

@@ -78,3 +78,25 @@
 - **Git 提交**：`7cc2d7a feat: 加入暗色全站样式表、预览配置与样式检查页`
 
 ---
+## [2026-12-14 23:33] 首页 index.html、字号切换脚本与用户规模示意图
+
+- **需求/问题描述**：
+  > 延续暗色视觉体系与 css/style.css，生成首页 index.html、外部脚本 js/home.js 和本地示意图 images/usage-growth.svg：语义结构含 header/nav/main/footer，nav 用 ul/li/a 链接 6 个根目录页面并标出当前项，页脚保留姓名、学号、专业班级占位符；正文阐明“高校大学生生成式人工智能规范使用与学习辅助”立意，用定位角标卡片导览 scenes/tools/verify/workshop 四个栏目，增长趋势展示区原样保留报告名称、两期数字与来源外链占位符，示意图以 img 引用；JS 用 function 命名函数和 addEventListener("click", ...) 切换 main 的大字号类并更新按钮文字，不用内联 onclick 和箭头函数。
+
+- **实际实现的功能与改动**：
+  - [首页]：`Html/index.html` 页眉含站名、主导航（首页 `class="current"` + `aria-current="page"`）和字号按钮；main 内为首屏、三段立意正文、四张栏目导览卡片（`.card` relative + `.stamp` absolute 角标：分类筛选、对比表格、五步自查、表单登记）、增长趋势展示区（左侧示意图，右侧两期统计卡片与数据来源）；页脚保留三个占位符。
+  - [示意图]：`Html/images/usage-growth.svg` 640×360，暗色底、细网格、两根渐变柱与增长箭头，数值标签使用 `{{REPORT_S3_DATA_1}}`、`{{REPORT_S3_DATA_2}}`（`<desc>` 中另各一处）；柱高只表示增长方向，图注说明。
+  - [脚本]：`Html/js/home.js` 命名函数 `toggleReadingSize`、`updateToggleState`，点击切换 main 的 `large-text` 类，按钮文字在“当前：标准字号 / 当前：大字阅读”间切换并同步 `aria-pressed`。
+  - [样式表]：`Html/css/style.css` 新增首页展示区类 `.trend-layout`、`.trend-figure`、`.stat-list`、`.card .stat-value`、`.trend-source`（≤768px 单列）；新增 `main.large-text` 规则，把导语、卡片正文、卡片链接、分类文字、图注、来源说明从 rem 改为 em，使其随 main 放大。
+  - [测试/验证]：`xmllint --noout` 校验 SVG 通过；`node --check` 通过；HTML 与 JS 中搜索 `=>`、`onclick` 无结果，页面元素无 `on*` 属性；HTML 中无内联 `<svg`；四个占位符与来源外链原文存在。本地 http 服务器中：header/nav/main/footer 各 1 个；SVG 返回 200 `image/svg+xml`，naturalWidth 640；真实点击按钮后 main 类为 `large-text`、文字“当前：大字阅读”，再点恢复；大字模式下正文 16→18px、卡片正文 15→16.875px、导语 17→20.25px、图注 13→14.625px；375、471、768、1280px 视口（含大字模式）无横向滚动、无元素超出视口、角标不遮挡分类文字，1280px 时导览 4 列、导航单行；浏览器解析规则数 199 等于样式表去注释后 `{` 数 199；样式表不含 `url(`、`@import`、`http`；无控制台错误。未做截图视觉验证。
+
+- **涉及文件**：
+  - `Html/index.html` (+137)、`Html/js/home.js` (+19)、`Html/images/usage-growth.svg` (+45)（仅本地，被 `.gitignore` 忽略）
+  - `Html/css/style.css` (+63 / -0，已被跟踪，本次修改按 Claude.md 第 11 节留在本地未提交)
+  - `memory/plan.md` (+2 / -1)、`memory/progress.md` (+2)、`memory/verify.md` (+10 / -1)
+  - `docs/CHANGELOG.md`、`context/2026/12/14/23-33-45/对话.md`
+
+- **Git 提交**：待提交
+
+---
+
