@@ -96,7 +96,7 @@
   - `memory/plan.md` (+2 / -1)、`memory/progress.md` (+2)、`memory/verify.md` (+10 / -1)
   - `docs/CHANGELOG.md`、`context/2026/12/14/23-33-45/对话.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`310984a docs: 记录首页、字号切换脚本与增长示意图任务`
 
 ---
 
