@@ -38,6 +38,6 @@
   - `memory/agents.md` (+3 / -1)、`memory/plan.md` (+10 / -4)、`memory/progress.md`、`memory/verify.md` (+4 / -1)
   - `docs/CHANGELOG.md`、`context/2026/12/14/23-13-14/对话.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`463122e docs: 记录 Linear 暗色样式表重写任务与设计基准`
 
 ---
