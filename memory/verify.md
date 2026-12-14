@@ -9,7 +9,10 @@
 - `img` 计算值 `max-width: 100%`，宽图缩放到父容器宽度且保持比例。
 - `.large-text`、`.is-hidden`、`.input-success`、`.input-error`、`.msg-success`、`.msg-error` 生效。
 - 浏览器解析的规则数等于去注释后 `{` 的数量（无被丢弃的规则）。
-- 471px 与 1280px 视口均无横向滚动。
+- 375px、471px、768px、1280px、1440px 视口均无横向滚动（`scrollWidth <= clientWidth`），且没有元素右边缘超出视口。
+- 窄屏下 `.data-table` 不出现内部横向滚动（`.table-wrap` 的 scrollWidth 等于 clientWidth）。
+- `.page-hero` 计算值 `overflow: hidden`；背景含 `radial-gradient`。
+- `.card:hover` 的过渡属性包含 transform、border-color、background-color。
 
 ## 页面阶段（待做）
 

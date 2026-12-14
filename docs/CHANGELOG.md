@@ -20,3 +20,24 @@
 - **Git 提交**：`e605a9e docs: 记录全站样式表设计任务与项目协作记录`
 
 ---
+
+## [2026-12-14 23:13] 以 Linear DESIGN.md 为基准重写全站样式表与设计稿
+
+- **需求/问题描述**：
+  > 通过 getdesign 拉取 Linear 的 DESIGN.md 作为全站视觉基准，重写 `Html/css/style.css` 并同步更新「智学有界 全站样式设计」画布，目标是旗舰级 AI 产品官网的暗色高端质感：精密暗色表面梯度与 1px 细边、首屏冷光径向渐变与细网格（overflow: hidden）、银白渐变标题、白底黑字主按钮与细边次按钮、卡片克制悬停、三色状态胶囊（保留 relative/absolute 定位）、极简横线表格、胶囊分段筛选标签、暗色透明底 SVG 图表配色变量；完成后自检窄屏与桌面宽度无横向滚动和裁切，再展示画布。
+
+- **实际实现的功能与改动**：
+  - [设计基准]：getdesign `get_design` 取得 `linear.app` 的 DESIGN.md，沿用其表面梯度、细边线、顶部高光、8px 按钮与 12px 卡片圆角、胶囊状态标签、显示字号负字距与单一冷色强调色；Linear 原文禁止的聚光灯渐变、第二强调色等按用户明确要求采用。
+  - [样式表]：`Html/css/style.css` 整体重写为 14 节。表面 #08090C → #111318 → #171A22 → #1D212B，边框 rgba(255,255,255,0.08/0.14)，卡片顶部 inset 高光；首屏两层径向渐变冷光 + 遮罩淡出的 56px 细网格 + 顶端 1px 光线，`.page-hero` overflow: hidden；主标题与文章标题银白渐变文字；首屏右侧刻度盘替代旧印章；`.stamp` 改为状态胶囊（翡翠绿 #4CC38A / 琥珀金 #D7A54A / 绯红 #E5636A，半透明底、同色细边、发光圆点）；卡片悬停上浮 2px、边框提亮、底色升层；表格只保留横线，表头小字号大字距，行悬停提亮，窄屏取消最小宽度；筛选标签为胶囊分段控件；新增 `--chart-*` 变量与 `.chart` 容器；保留全部原有类名、选择器类型注释、inline-block 导航与 JS 状态类。
+  - [设计稿]：画布 `project/Main.dc.html` 按新样式重写（页眉、首屏、场景卡片与筛选、对比表格、五步自查、表单校验状态、页脚），交互逻辑不变；画板高度 2240 → 2480，发布版本 1797261170-fcec。
+  - [测试/验证]：本地 http 服务器加载扩充后的检查页 `.agent/css-check/check.html`，脚本检查：375、471、768、1280、1440px 视口均无页面横向滚动，无元素超出视口，表格容器无内部横向滚动，无内容被 overflow 裁切；1280px 时卡片 4 列、导航 6 项同一行；`.main-nav li` inline-block、`.main-nav ul` block；`.card` relative、`.stamp` absolute 且与分类文字不重叠（含大字号模式）；`.page-hero` overflow hidden；`.card` 过渡含 transform/border-color/background-color；宽图缩放到容器宽度且宽高比 2.00；`.is-hidden`、`.input-success`、`.input-error`、`.msg-success`、`html.large-text`（根字号 18px）生效；浏览器解析规则数 190 等于源文件去注释后 `{` 数 190；样式表不含 `url(`、`@import`、`http`。画布页面未做截图视觉验证（浏览器面板未登录 claude.ai）。
+
+- **涉及文件**：
+  - `Html/css/style.css`（重写，1100 行 → 1572 行，仅本地保留，不提交）
+  - `.agent/css-check/`、`.agent/design-canvas/project/`（仅本地）
+  - `memory/agents.md` (+3 / -1)、`memory/plan.md` (+10 / -4)、`memory/progress.md`、`memory/verify.md` (+4 / -1)
+  - `docs/CHANGELOG.md`、`context/2026/12/14/23-13-14/对话.md`
+
+- **Git 提交**：待提交
+
+---
