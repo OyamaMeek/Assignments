@@ -60,3 +60,21 @@
 - **Git 提交**：`5e72b0c docs: 同步协作规则、预览启动记录与对话归档`
 
 ---
+
+## [2026-12-14 23:21] 推送样式表、预览配置与本地检查页
+
+- **需求/问题描述**：
+  > 用户明确授权把原先只在本地保留的 `Html/`、`.claude/launch.json`、`.agent/` 推送到 main。
+
+- **实际实现的功能与改动**：
+  - [推送]：用 `git add -f` 加入 6 个文件（`.gitignore` 未修改，这些文件被跟踪后，后续改动会正常显示在 Git 状态中）；`.DS_Store` 未加入。
+  - [测试/验证]：提交前检查文件清单，并搜索 key、secret、token、password 等字样，没有匹配。
+
+- **涉及文件**：
+  - `Html/css/style.css` (+1572)、`.claude/launch.json` (+16)
+  - `.agent/css-check/check.html` (+83)、`.agent/css-check/check.js` (+43)
+  - `.agent/design-canvas/project/Main.dc.html` (+201)、`.agent/design-canvas/project/canvas.json` (+1)
+
+- **Git 提交**：`7cc2d7a feat: 加入暗色全站样式表、预览配置与样式检查页`
+
+---
