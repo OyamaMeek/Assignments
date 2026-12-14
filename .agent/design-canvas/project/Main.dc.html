@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>智学有界首页样式</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#08090C}
+*{box-sizing:border-box}
+a{color:#F7F8F8}a:hover{color:#FFFFFF}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #828FFF;outline-offset:2px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:56px 56px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 50% 0%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;top:0;left:50%;width:min(720px,80%);height:1px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(200,208,255,0.45),transparent)}
+.dial::before{content:"";position:absolute;inset:7px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,0.22) 0deg 0.5deg,transparent 0.5deg 7.5deg);-webkit-mask-image:radial-gradient(circle,transparent calc(50% - 7px),#000 calc(50% - 6px));mask-image:radial-gradient(circle,transparent calc(50% - 7px),#000 calc(50% - 6px))}
+.nav-a:hover{color:#F7F8F8!important;background:rgba(255,255,255,0.04)!important}
+.btn-p:hover{background:#FFFFFF!important;box-shadow:inset 0 1px 0 #FFFFFF,0 0 0 4px rgba(255,255,255,0.08)!important}
+.btn-o:hover{background:rgba(255,255,255,0.06)!important;border-color:rgba(255,255,255,0.22)!important}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.14)!important;background-color:#171A22!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.10),0 16px 32px -20px rgba(0,0,0,0.8)!important}
+.card-a:hover .arrow{transform:translateX(2px);color:#F7F8F8!important}
+.seg:hover{color:#F7F8F8!important}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid rgba(255,255,255,0.08);padding:14px 16px;text-align:left;vertical-align:top;color:#C3C9D3;transition:background-color .2s ease}
+.t thead th{border-bottom-color:rgba(255,255,255,0.14);padding-top:10px;padding-bottom:10px;font-size:12px;font-weight:500;letter-spacing:0.12em;color:#8A8F98;white-space:nowrap}
+.t tbody th{color:#F7F8F8;font-weight:500}
+.t tbody tr:hover th,.t tbody tr:hover td{background-color:rgba(255,255,255,0.025)}
+@media (prefers-reduced-motion: reduce){.card,.card:hover{transition:none;transform:none}}
+</style>
+</helmet>
+<div style="font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; color: #C3C9D3; background: #08090C; font-size: {{base}}px; line-height: 1.75; letter-spacing: 0.01em; -webkit-font-smoothing: antialiased">
+
+<header style="position: relative; z-index: 2; background: rgba(8, 9, 12, 0.72); border-bottom: 1px solid rgba(255, 255, 255, 0.08)">
+<div style="max-width: 1160px; min-height: 64px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#" style="text-decoration: none; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(145deg, #F7F8F8 0%, #A3A8B2 55%, #3A3E47 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08)"></span>
+<span style="font-size: 17px; font-weight: 600; letter-spacing: 0.06em; color: #F7F8F8">智学有界</span>
+<span style="font-size: 13px; color: #8A8F98">大学生生成式 AI 学习辅助与核验指南</span>
+</a>
+<nav aria-label="主导航" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<ul style="list-style: none; margin: 0; padding: 0">
+<li style="display: inline-block; margin: 0 1px"><a href="#" style="display: block; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; color: #F7F8F8; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08)">首页</a></li>
+<li style="display: inline-block; margin: 0 1px"><a href="#" class="nav-a" style="display: block; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; color: #8A8F98">学习场景</a></li>
+<li style="display: inline-block; margin: 0 1px"><a href="#" class="nav-a" style="display: block; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; color: #8A8F98">工具与边界</a></li>
+<li style="display: inline-block; margin: 0 1px"><a href="#" class="nav-a" style="display: block; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; color: #8A8F98">幻觉与核验</a></li>
+<li style="display: inline-block; margin: 0 1px"><a href="#" class="nav-a" style="display: block; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; color: #8A8F98">共学登记</a></li>
+<li style="display: inline-block; margin: 0 1px"><a href="#" class="nav-a" style="display: block; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 15px; color: #8A8F98">关于本站</a></li>
+</ul>
+<button type="button" onClick="{{toggleSize}}" class="btn-o" style="min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); color: #F7F8F8; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer">{{sizeLabel}}</button>
+</nav>
+</div>
+</header>
+
+<section class="hero" style="position: relative; overflow: hidden; isolation: isolate; background-color: #08090C; background-image: radial-gradient(ellipse 60% 55% at 50% -8%, rgba(150, 165, 255, 0.16) 0%, rgba(150, 165, 255, 0.05) 42%, transparent 72%), radial-gradient(ellipse 36% 28% at 50% -4%, rgba(255, 255, 255, 0.08) 0%, transparent 70%); border-bottom: 1px solid rgba(255, 255, 255, 0.08)">
+<div style="max-width: 1160px; margin: 0 auto; padding: 112px 32px 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin: 0 0 28px; padding: 4px 14px 4px 12px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; background: rgba(255, 255, 255, 0.03); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); font-size: 13px; letter-spacing: 0.04em; color: #C3C9D3"><span aria-hidden="true" style="flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: #4CC38A; box-shadow: 0 0 0 3px rgba(76, 195, 138, 0.14), 0 0 8px rgba(76, 195, 138, 0.6)"></span>写给在课程学习中使用生成式 AI 的大学生</p>
+<h1 style="margin: 0; padding-bottom: 0.06em; font-size: 56px; line-height: 1.18; font-weight: 600; letter-spacing: -0.02em; background-image: linear-gradient(180deg, #FFFFFF 0%, #EDEFF3 40%, #A4A9B3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">AI 可以陪你学，<br>结论要你自己核验</h1>
+<p style="margin: 28px 0 0; max-width: 34em; font-size: 18px; line-height: 1.8; color: #C3C9D3">写代码、查文献、复习概念、整理笔记时，生成式 AI 能帮你更快起步。它也会编造文献、写错公式、给出过时的规定。本站按学习场景说明 <span style="background: linear-gradient(transparent 62%, rgba(130, 143, 255, 0.30) 62%); color: #F7F8F8">哪些可以交给 AI，哪些必须由你核验</span>。</p>
+<div style="margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#" class="btn-p" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; background: #F7F8F8; color: #08090C; text-decoration: none; border-radius: 8px; font-size: 15px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.4); transition: background-color .25s, box-shadow .25s">浏览学习场景</a>
+<a href="#" class="btn-o" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; background: rgba(255, 255, 255, 0.02); color: #F7F8F8; text-decoration: none; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); font-size: 15px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); transition: background-color .25s, border-color .25s">做一次五步自查</a>
+</div>
+</div>
+<div style="flex: 1 1 260px; display: flex; justify-content: center">
+<div class="dial" aria-hidden="true" style="position: relative; width: 240px; height: 240px; padding: 22px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%), #111318; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 40px 80px -40px rgba(0, 0, 0, 0.9)">
+<div style="position: relative; height: 100%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.08); background: radial-gradient(circle at 50% 30%, #171A22, #08090C 85%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.28em; color: #8A8F98">
+<span>先溯源</span>
+<span style="font-family: 'SF Pro Display', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 36px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; background-image: linear-gradient(180deg, #FFFFFF 0%, #A4A9B3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent">已核验</span>
+<span>再采信</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 88px 32px 8px">
+<h2 style="margin: 0 0 12px; font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: #F7F8F8">学习场景库</h2>
+<p style="margin: 0 0 32px; color: #8A8F98; max-width: 36em">每张卡片右上角的状态胶囊标出使用 AI 的核验要求：绿色可放心辅助，金色需逐条核验，红色只作线索。</p>
+<div role="group" aria-label="按类别筛选" style="display: flex; flex-wrap: wrap; gap: 2px; width: fit-content; max-width: 100%; margin-bottom: 32px; padding: 3px; background: #111318; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08)">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" class="seg" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+<article class="card" style="position: relative; padding: 24px; background-color: #111318; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 120px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), border-color .35s, background-color .35s, box-shadow .35s">
+<span style="{{c.stampStyle}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor"></span>{{c.stamp}}</span>
+<p style="margin: 0 0 12px; padding-right: 96px; font-size: 13px; letter-spacing: 0.04em; color: #8A8F98">{{c.cat}}</p>
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; color: #F7F8F8">{{c.title}}</h3>
+<p style="margin: 0 0 16px; font-size: 15px; color: #C3C9D3">{{c.desc}}</p>
+<a href="#" class="card-a" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px; color: #F7F8F8; text-decoration: none">阅读场景指南<span class="arrow" aria-hidden="true" style="color: #8A8F98; transition: transform .25s, color .25s">→</span></a>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 88px 32px 8px">
+<h2 style="margin: 0 0 12px; font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: #F7F8F8">工具与边界</h2>
+<p style="margin: 0 0 32px; color: #8A8F98; max-width: 36em">按工具类型对比常见风险与核验方式。</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 640px; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="width: 20%">工具类型</th>
+<th scope="col" style="width: 26%">适合做的事</th>
+<th scope="col" style="width: 28%">典型风险</th>
+<th scope="col" style="width: 26%">核验方式</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">对话式大模型</th><td>解释概念、梳理思路</td><td>编造事实与文献，语气笃定</td><td>对照教材与课程讲义</td></tr>
+<tr><th scope="row">联网搜索型 AI</th><td>查找资料线索</td><td>引用页面与结论不符</td><td>逐条打开原始链接</td></tr>
+<tr><th scope="row">代码助手</th><td>定位报错、补全样例</td><td>调用不存在的函数或参数</td><td>本地运行并查官方文档</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 88px 32px 8px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 420px; min-width: 0; padding: 32px; background-color: #111318; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 160px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08)">
+<h2 style="margin: 0 0 6px; font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: #F7F8F8">五步自查</h2>
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: #8A8F98">已完成 {{done}} / 5 步</p>
+<div style="height: 4px; margin-bottom: 24px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{pct}}; background-image: linear-gradient(90deg, #6F7580, #F7F8F8); border-radius: 999px; transition: width .5s cubic-bezier(0.22, 1, 0.36, 1)"></div></div>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<label style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer">
+<input type="checkbox" checked="{{s.on}}" onChange="{{s.toggle}}" style="flex-shrink: 0; width: 18px; height: 18px; margin: 5px 0 0; accent-color: #4CC38A">
+<span style="{{s.textStyle}}">{{s.text}}</span>
+</label>
+</sc-for>
+</div>
+<form style="flex: 1 1 420px; min-width: 0; padding: 32px; background-color: #111318; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 160px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: #F7F8F8">共学登记</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nm" style="font-weight: 500; font-size: 14px; letter-spacing: 0.02em; color: #F7F8F8">姓名</label>
+<input id="nm" value="林知秋" style="font: inherit; min-height: 44px; padding: 10px 14px; color: #F7F8F8; border: 1px solid rgba(76, 195, 138, 0.55); background: rgba(76, 195, 138, 0.06); border-radius: 8px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4)">
+<span style="font-size: 13px; color: #4CC38A"><span aria-hidden="true" style="display: inline-block; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 0.2em"></span>已填写</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="em" style="font-weight: 500; font-size: 14px; letter-spacing: 0.02em; color: #F7F8F8">校园邮箱</label>
+<input id="em" value="linzhiqiu@" style="font: inherit; min-height: 44px; padding: 10px 14px; color: #F7F8F8; border: 1px solid rgba(229, 99, 106, 0.6); background: rgba(229, 99, 106, 0.06); border-radius: 8px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4)">
+<span style="font-size: 13px; color: #E5636A"><span aria-hidden="true" style="display: inline-block; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 0.2em"></span>邮箱缺少域名，请按 name@school.edu.cn 的格式填写</span>
+</div>
+<button type="button" class="btn-p" style="align-self: flex-start; min-height: 44px; padding: 0 24px; background: #F7F8F8; color: #08090C; border: none; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.4); cursor: pointer; transition: background-color .25s, box-shadow .25s">提交登记</button>
+</form>
+</section>
+
+<footer style="margin-top: 96px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: #8A8F98">
+<div style="max-width: 1160px; margin: 0 auto; padding: 40px 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
+<span>智学有界：大学生生成式人工智能学习辅助与核验指南</span>
+<span>《网页与网站开发基础》期末作品</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2480}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { big: false, cat: '全部', checked: [true, true, true, false, false] }; }
+  renderVals() {
+    const st = this.state;
+    const stampBase = 'position: absolute; top: 22px; right: 20px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; ';
+    const stamps = {
+      '可辅助': stampBase + 'color: #4CC38A; background: rgba(76, 195, 138, 0.10); border: 1px solid rgba(76, 195, 138, 0.28)',
+      '需核验': stampBase + 'color: #D7A54A; background: rgba(215, 165, 74, 0.10); border: 1px solid rgba(215, 165, 74, 0.28)',
+      '仅线索': stampBase + 'color: #E5636A; background: rgba(229, 99, 106, 0.10); border: 1px solid rgba(229, 99, 106, 0.28)'
+    };
+    const all = [
+      { cat: '编程', title: '代码报错调试', desc: '让 AI 解释报错信息并给出排查方向，修改后的代码必须在本地运行验证。', stamp: '需核验' },
+      { cat: '写作', title: '文献真伪核查', desc: 'AI 给出的参考文献可能并不存在，逐条到图书馆数据库检索原文。', stamp: '仅线索' },
+      { cat: '复习', title: '概念自测出题', desc: '让 AI 按章节出题自测，答案以教材和课堂讲义为准。', stamp: '可辅助' },
+      { cat: '复习', title: '笔记结构整理', desc: '把课堂笔记交给 AI 重排为提纲，再对照原笔记补回遗漏。', stamp: '可辅助' }
+    ];
+    const cats = ['全部', '编程', '写作', '复习'];
+    const pill = 'min-height: 32px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: color .2s, background-color .2s; ';
+    const filters = cats.map((c) => ({
+      label: c,
+      style: pill + (st.cat === c ? 'background: #1D212B; color: #F7F8F8; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.5)' : 'background: transparent; color: #8A8F98; border: 1px solid transparent'),
+      pick: () => this.setState({ cat: c })
+    }));
+    const cards = all.filter((c) => st.cat === '全部' || c.cat === st.cat).map((c) => ({ ...c, stampStyle: stamps[c.stamp] }));
+    const texts = ['圈出回答中可以核验的事实、数据和引用', '追溯每条事实的原始来源', '用第二个独立来源交叉比对', '自己推导或运行一遍，确认结论成立', '在作业中如实标注 AI 的使用范围'];
+    const steps = texts.map((t, i) => ({
+      text: (i + 1) + '. ' + t,
+      on: st.checked[i],
+      textStyle: st.checked[i] ? 'color: #8A8F98; text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.25)' : 'color: #C3C9D3',
+      toggle: () => { const n = st.checked.slice(); n[i] = !n[i]; this.setState({ checked: n }); }
+    }));
+    const done = st.checked.filter(Boolean).length;
+    return {
+      base: st.big ? 19 : 16,
+      sizeLabel: st.big ? '恢复标准字号' : '切换大字号',
+      toggleSize: () => this.setState({ big: !st.big }),
+      filters, cards, steps, done, pct: (done * 20) + '%'
+    };
+  }
+}
+</script>
+</body>
+</html>
