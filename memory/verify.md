@@ -19,6 +19,8 @@
 - 每页引用正确的样式表相对路径；离线双击打开显示正常；导航当前项标记正确。
 - 语义结构含 header、nav（ul/li/a 链接 6 个根目录页面）、main、footer；页脚保留【姓名待填】【学号待填】【专业班级待填】。
 - JS 只用 function 命名函数与 addEventListener("click", ...)；`grep -nE "=>|onclick"` 在 HTML 与 JS 中无输出。
+- JS 遵守课程语法边界：`grep -nE "=>|onclick|forEach|\.filter\(|\.map\(|\.find\(|\blet\b|\bconst\b|\`|innerHTML|replaceChildren|classList|insertBefore"` 无输出；循环写成 `for (var i = 0; i < 数组.length; i++)`，DOM 只用 createElement、textContent、className、setAttribute、appendChild、removeChild 构建。
+- 场景库连续点击不同按钮及同一按钮 3 次以上，`#scene-list` 子节点数始终等于当前匹配条数。
 
 ## 首页
 

@@ -138,3 +138,26 @@
 
 ---
 
+## [2026-12-14 23:47] 按课程语法边界重构 js/scenes.js
+
+- **需求/问题描述**：
+  > 按课程已学的 JavaScript 语法边界逐行审查并重构 js/scenes.js：禁用 forEach/filter/map/find、箭头函数、模板字符串拼接 innerHTML、内联 onclick，全部改用 function 命名函数、`for (var i = 0; i < sceneList.length; i++)` 与 if/else；renderScenes(category) 开头彻底清空容器，再用 createElement、textContent、className、setAttribute、appendChild 逐层构建角标、标题、摘要、核验要点与详情链接，连续点击 3 次以上节点不累加；筛选按钮用标准 for 循环绑定 `addEventListener("click", handleSceneFilter)`，点击后同步按钮激活状态与匹配条数；列出检查或修正的具体位置并输出完整定稿文件。
+
+- **实际实现的功能与改动**：
+  - [声明]：`sceneList` 与 5 个 DOM 引用由 `const` 改为 `var`，循环由 `let i` 改为 `var i`。
+  - [角标]：删除 `stampClassMap` 对象映射，新增 `getStampClass(badge)` 用 if / else if / else 判断三种角标文字，未定义的角标文字抛出错误。
+  - [清空容器]：新增 `clearSceneList()`，用 `while (firstChild)` 循环 `removeChild` 替换 `replaceChildren()`，`renderScenes` 第一句调用它。
+  - [构建节点]：删除通用辅助函数 `createTextElement`，`createSceneCard` 中角标、分类、标题、摘要、核验要点、详情链接各自用 createElement、className、textContent 创建后 appendChild；核验要点由 `insertBefore` 插入小标题改为先追加 `<strong>` 再追加正文 `<span>`；详情链接改用 `setAttribute("href", ...)`。
+  - [状态同步]：`renderScenes` 用 `matchCount = matchCount + 1` 计数，条数直接赋给 textContent，用 className 整体切换列表与提示文字的 `is-hidden`；`setActiveButton` 用 if / else 设置 className 与 `aria-pressed`，替换 `classList.toggle`；处理函数 `handleFilterClick` 改名为 `handleSceneFilter`。8 条场景数据与 `Html/scenes.html` 未改动。
+  - [测试/验证]：`node --check` 通过；正则搜索 `=>`、onclick、forEach、filter(、map(、find(、let、const、反引号、innerHTML、replaceChildren、classList、insertBefore 无匹配。本地 http 服务器中确认页面运行的是新脚本，真实鼠标依次点击 编程调试、文献查证、音频合成、概念自测、笔记整理、全部，再连续点击“全部”两次：`#scene-list` 子节点数依次为 2、2、0、2、2、8、8，等于匹配条数，无累加；被点按钮唯一带 `is-active` 与 `aria-pressed="true"`；条数文字同步；音频合成时列表隐藏、提示文字显示；每张卡片 6 个子节点，角标类与详情链接正确；核验要点小标题计算值 `display: block`，`.stamp` 为 absolute；无控制台错误。未做截图视觉验证。
+  - [遗留]：`Html/js/home.js` 仍使用 `const` 与 `classList.toggle`，本次未改，已记入 `memory/progress.md`。
+
+- **涉及文件**：
+  - `Html/js/scenes.js` (182 行，原 153 行，整体重写；仅本地，被 `.gitignore` 忽略)
+  - `memory/verify.md` (+2)、`memory/gotchas.md` (+1)、`memory/progress.md` (+2)
+  - `docs/CHANGELOG.md`、`context/2026/12/14/23-47-50/对话.md`（归档中的完整源码代码块以说明代替，源码只保留在本地）
+
+- **Git 提交**：待提交
+
+---
+
