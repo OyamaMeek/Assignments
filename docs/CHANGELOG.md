@@ -57,6 +57,6 @@
   - `Claude.md` (+0 / -3，用户改动)、`memory/agents.md` (+1 / -1)
   - `docs/CHANGELOG.md`、`context/2026/12/14/23-13-14/对话.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`5e72b0c docs: 同步协作规则、预览启动记录与对话归档`
 
 ---
