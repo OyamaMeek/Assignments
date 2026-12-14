@@ -161,3 +161,22 @@
 
 ---
 
+## [2026-12-14 23:50] 按课程语法边界改写 js/home.js
+
+- **需求/问题描述**：
+  > 把字号切换脚本 js/home.js 按与 scenes.js 相同的课程语法边界改写。
+
+- **实际实现的功能与改动**：
+  - [声明]：第 1–2 行 `mainArea`、`fontToggle` 由 `const` 改为 `var`。
+  - [切换]：第 14–22 行 `toggleReadingSize` 删除 `classList.toggle("large-text")` 与 `const isLarge`，改为 if / else 判断 `mainArea.className === "large-text"`，分别把 className 设为空字符串或 `large-text`，再调用 `updateToggleState(false/true)`。`updateToggleState` 与事件绑定未改动。
+  - [测试/验证]：`node --check` 通过；home.js 与 scenes.js 正则搜索 `=>`、onclick、forEach、filter(、map(、find(、let、const、反引号、innerHTML、replaceChildren、classList、insertBefore 无匹配。本地 http 服务器中确认页面运行新脚本；首页真实点击字号按钮 3 次，main 类依次为 large-text、空、large-text，按钮文字与 `aria-pressed` 同步，卡片文字 13→14.625px；场景库页点击字号按钮后摘要 15→16.875px，接着点击“编程调试”后大字状态保持、列表 2 条，再点字号按钮恢复 15px；无控制台错误。未做截图视觉验证。
+
+- **涉及文件**：
+  - `Html/js/home.js` (+8 / -3；仅本地，被 `.gitignore` 忽略)
+  - `memory/progress.md` (+1 / -1)
+  - `docs/CHANGELOG.md`、`context/2026/12/14/23-50-46/对话.md`
+
+- **Git 提交**：待提交
+
+---
+
