@@ -41,3 +41,22 @@
 - **Git 提交**：`463122e docs: 记录 Linear 暗色样式表重写任务与设计基准`
 
 ---
+
+## [2026-12-14 23:20] 本地预览入口与协作文档推送
+
+- **需求/问题描述**：
+  > 从 `.claude/launch.json` 启动项目开发服务器；启动失败后按用户确认添加连接已运行服务器的配置；随后要求把全部改动推送到 main。
+
+- **实际实现的功能与改动**：
+  - [预览]：`static-site` 配置启动时 python 报 `PermissionError: [Errno 1] Operation not permitted`（macOS 不允许预览启动器使用的 Xcode 自带 Python 读取 Documents）。新增 `static-site-attach` 配置（`url` + `port` 8765，不启动进程），连接 Bash 后台运行的 `python3 -m http.server`。
+  - [推送]：提交并推送 `Claude.md`（用户自行删除的三条规则）、`memory/agents.md`（记录预览启动方式）、本条记录与对话归档。`Html/`、`.claude/`、`.agent/` 属于 Claude.md 第 11 节规定只在本地处理的任务文件，未推送。
+  - [测试/验证]：`preview_start static-site-attach` 打开 `http://127.0.0.1:8765/` 成功，显示项目根目录列表；`curl` 检查页返回 200。
+
+- **涉及文件**：
+  - `.claude/launch.json` (+5 / -0，仅本地)
+  - `Claude.md` (+0 / -3，用户改动)、`memory/agents.md` (+1 / -1)
+  - `docs/CHANGELOG.md`、`context/2026/12/14/23-13-14/对话.md`
+
+- **Git 提交**：待提交
+
+---
