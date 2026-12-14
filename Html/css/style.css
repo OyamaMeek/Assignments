@@ -1369,6 +1369,48 @@ figcaption {
   overflow: visible;
 }
 
+/* 【类选择器】首页用户规模展示区：左侧示意图，右侧两期统计数字 */
+.trend-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* 【类选择器】示意图所在的 figure */
+.trend-figure {
+  margin: 0;
+}
+
+/* 【类选择器】两期统计卡片纵向排列 */
+.stat-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 【后代选择器】卡片中的统计数字：等宽数字，过长的占位文字自动折行 */
+.card .stat-value {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* 【类选择器】数据来源说明 */
+.trend-source {
+  margin-top: 20px;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
 
 /* ---------- 13. 供 JavaScript 调用的状态类 ---------- */
 
@@ -1377,6 +1419,23 @@ figcaption {
    加在 <body> 上时，正文等继承字号的文字放大。 */
 .large-text {
   font-size: 112.5%;
+}
+
+/* 【分组选择器 + 后代选择器】.large-text 加在 <main> 上时，112.5% 只放大继承字号的文字；
+   下列用 rem 固定字号的阅读文字改用 em，跟随 main 一起放大 */
+main.large-text .hero-lead {
+  font-size: 1.125em;
+}
+
+main.large-text .card p,
+main.large-text .card .card-link {
+  font-size: 0.9375em;
+}
+
+main.large-text .card .card-category,
+main.large-text figcaption,
+main.large-text .trend-source {
+  font-size: 0.8125em;
 }
 
 /* 【类选择器】面板隐藏：筛选卡片、折叠面板时使用。
@@ -1547,6 +1606,10 @@ figcaption {
 
   .compare {
     grid-template-columns: 1fr;
+  }
+
+  .trend-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .panel {
