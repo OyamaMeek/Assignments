@@ -63,6 +63,6 @@
   - `docs/CHANGELOG.md`
   - `context/2026/12/16/00-09-53/对话.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`7120bc9 docs: 记录 NANFU 参考规范提取与共用样式表任务`
 
 ---
