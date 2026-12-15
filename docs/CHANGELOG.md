@@ -66,3 +66,29 @@
 - **Git 提交**：`7120bc9 docs: 记录 NANFU 参考规范提取与共用样式表任务`
 
 ---
+
+## [2026-12-16 00:48] 生成《智学有界》首页、字号切换脚本与用户规模示意图
+
+- **需求/问题描述**：
+  > 沿用提示词 01 的样式，在 `html/site/` 生成 `index.html`、`js/home.js`、`images/usage-growth.svg`。首屏用两层纸页和 mark 加红色批注线关联“统计时间”与“报告中的截止日期”，批注线用 CSS 划过一次，减弱动效时直接显示终态；首屏后深色通栏用 figure/figcaption 展示两期数据（原样保留 `{{REPORT_S3_*}}` 占位和外链）；之后是主题立意、核验案例、四个栏目入口（定位角标）、倒序规范动态（`{{POLICY_S2/S1_*}}`）；按钮切换 `<main>` 大字号类且批注不遮挡正文。
+
+- **实际实现的功能与改动**：
+  - [首页]：`index.html` 含 header/nav/main/footer，导航 6 项、首页加 `aria-current`；首屏两层纸页为可选中文字，宽屏用 subgrid 让两处 mark 同高，红线分两段动画各播放一次，720px 以下上下排列、红线改竖线；数据通栏中两期各自成块；核验案例为不指名真实文献的示例；四张栏目卡片用 `.card` relative 与 `.card__badge` absolute。
+  - [脚本与图]：`home.js` 用命名函数 `toggleLargeText` 加 `addEventListener("click", …)` 切换 `main.text-large` 并更新按钮文字；SVG 两柱标签使用两期占位，注明柱高只示意方向。
+  - [共用样式]：大字号类由 `html.text-large` 改为 `main.text-large`；页头换行断点由 600px 改为 860px（600～860px 原会横向溢出），导航与按钮靠右；修复 600px 以下 `.container` 简写内边距清零首屏上下留白；新增 `--pen` 与第 16 节首页样式。
+  - [排查]：Chrome 在模拟减弱动效时，容器查询内元素偶发整块样式不生效（1440 宽 12 次中 7 次），改用媒体查询后 24 次一致。
+  - [测试/验证]：先写 `check-home.mjs`，实现前因文件不存在失败；实现后 71 项全部通过，连续 3 次一致，覆盖 1440/1024/768/375 宽、标准与大字号下批注线不压字且接到两处 mark、无横向滚动、默认动画一次、减弱动效为终态、无控制台错误。`check-style.mjs`（大字号项改查 `<main>`，夹具加 `<main>`）35 项全部通过。未截图（用户未要求视觉验证），未做 HTML 标记校验（本机无验证器）。
+
+- **涉及文件**：
+  - `Html/site/index.html` (+186 / -0，本地保留，不提交)
+  - `Html/site/js/home.js` (+9 / -0，本地保留，不提交)
+  - `Html/site/images/usage-growth.svg` (+35 / -0，本地保留，不提交)
+  - `Html/site/css/style.css`（1503 行 → 1950 行，本地保留，不提交）
+  - `Html/.work/tools/check-home.mjs` (+199 / -0)、`check-style.mjs`、`fixture/index.html`（本地工具，不提交）
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+  - `context/2026/12/16/00-48-31/对话.md`
+
+- **Git 提交**：待提交
+
+---

@@ -8,7 +8,7 @@
 
 - 站点根目录 `Html/site/`，共用样式 `Html/site/css/style.css`，纯 HTML + CSS + 原生 JS，离线可用，不用框架和在线资源。
 - 参考规范 `Html/.agent/visual/nanfu/design.md`：getdesign MCP 只提供九节 DESIGN.md 格式（目录中无 NANFU 条目），数值来自 nanfu.global 源码和实测计算样式。
-- 本地工具（`Html/.work/`，被 `.gitignore` 忽略）：`tools/` 内装 `playwright-core@1.49.1`，用本机 Chrome 运行；`capture-nanfu.mjs` 采集参考截图，`check-style.mjs` 加 `fixture/index.html` 检查样式表。
+- 本地工具（`Html/.work/`，被 `.gitignore` 忽略）：`tools/` 内装 `playwright-core@1.49.1`，用本机 Chrome 运行；`capture-nanfu.mjs` 采集参考截图，`check-style.mjs` 加 `fixture/index.html` 检查样式表，`check-home.mjs` 检查首页结构、批注线位置、字号切换与减弱动效。
 
 ## 背单词小助手（`Python/`）
 

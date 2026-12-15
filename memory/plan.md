@@ -22,7 +22,10 @@
 - 自查：`.progress(.is-complete) > .progress__text + .progress__track > .progress__bar`（JS 写 width）；`ol.checklist > li.check-item(.is-done) > label > input[type=checkbox]`，说明 `.check-item__desc`。
 - 表单：`.form > .field(.is-error/.is-success) > label + 控件 + .field__hint + .field__msg`；单选多选 `.choice-group`；`.form-actions`；整体结果 `.form-status.form-status--success/--error`。
 - 子页正文：`.breadcrumb`、`.article > .prose + .article__aside`、`.article__meta`、`.prompt-box`、`.callout(--ok/--warn/--err) > .callout__title`、`.pager`。
-- 页脚 `.site-footer`；JS 状态类：`html.text-large`（大字号）、`.is-hidden`（隐藏）、`.panel.is-open`。
+- 页脚 `.site-footer`；JS 状态类：`main.text-large`（大字号，JS 在 `<main>` 上切换，只放大正文区字号变量）、`.is-hidden`（隐藏）、`.panel.is-open`。
+- 页头 DOM 顺序：标志、`nav.site-nav`、`button.font-toggle`（文字“大字阅读 / 标准字号”）；860px 以下换成两行，导航排到第二行。
+- 首页专用（第 16 节）：`.hero--proof` 首屏 5:7；`figure.proof > .paper.paper--ai / .paper--source(.paper__label, .paper__text, .paper__meta, .paper__key > mark + .paper__value) + .proof__link + figcaption.proof__note`，并排时两张纸用 subgrid 对齐第三行，720px 以下上下排列、批注线改竖线；`.growth-band` 数据通栏与 `figure.growth`；`.case--feature`、`.case__steps`、`.case__result`；`.card-grid--four`；`.news-list > .news-item`。
+- 不用 CSS 容器查询：Chrome 在模拟减弱动效时，容器内元素的样式偶发完全不生效。
 
 ## 背单词小助手（`Python/`）
 
