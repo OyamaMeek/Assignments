@@ -42,3 +42,27 @@
 - **Git 提交**：`af887a6 docs: 记录回答 Plan 提示词 02～05 的任务`
 
 ---
+
+## [2026-12-16 00:09] 提取 NANFU 参考规范并编写《智学有界》共用样式表
+
+- **需求/问题描述**：
+  > 第一步用 getdesign 分析 https://www.nanfu.global/，按九节格式写出 `html/.agent/visual/nanfu/design.md`，数值可追溯，获授权后截图；第二步读取 design.md，用 frontend-design 为 14 页中文学习网站编写 `html/site/css/style.css`，满足离线、四类选择器注释、导航 inline-block、relative/absolute 角标、图片自适应和 JS 状态类等要求。
+
+- **实际实现的功能与改动**：
+  - [前置条件]：getdesign MCP 首次连接失败（ECONNRESET、握手超时），暂停并说明；恢复后发现其目录没有 NANFU 条目，也不能分析任意网址。用户选择“用九节格式、从源码提取”，并授权截图。
+  - [参考规范]：下载首页 HTML 与 `index.55.css`、`respone.css`，用本机 Chrome（playwright-core）在 1440×900、375×812 实测计算样式，截取首屏、数据区、导航悬停共 5 张图。design.md 共九节，每个数值注明 CSS 行号或计算样式键名；引用行号逐条抽查，修正 9 处偏差。首屏视频与 canvas 在无头模式下未渲染，已在文首注明。
+  - [共用样式]：墨蓝方格稿纸纹整屏首屏、宋体标题、系统黑体正文（17px／行高 1.8／行宽 38em）、DIN 数字字体加荧光黄底纹的醒目数字、分章吸顶排版、核验案例角标、筛选芯片、对比表格、五步自查进度、表单校验、子页正文与提示框；沿用参考站缓动曲线、按钮遮罩滑入、竖线引导链接、992px 堆叠规则。
+  - [测试/验证]：`check-style.mjs` 在 1440 与 375 宽实测 35 项全部通过（无在线资源、四类选择器注释、ul 非 flex 且 li 为 inline-block 同行、角标定位、图片等比、隐藏类、校验类、大字号类 18px、无横向滚动、无控制台错误、10 组配色对比度 ≥ 4.5:1）。首次运行发现“存疑”标签对比度 4.03:1，将 `--warn` 改为 `#8a5600` 后为 5.58:1。未对本站页面截图（页面尚未编写，用户也未要求视觉验证）。
+
+- **涉及文件**：
+  - `Html/.agent/visual/nanfu/design.md` (+176 / -0，本地保留，不提交)
+  - `Html/.agent/visual/nanfu/computed-styles.json` (+485 / -0，本地保留，不提交)
+  - `Html/.agent/visual/nanfu/images/*.png`（5 张，本地保留，不提交）
+  - `Html/site/css/style.css` (+1503 / -0，本地保留，不提交)
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+  - `context/2026/12/16/00-09-53/对话.md`
+
+- **Git 提交**：待提交
+
+---
