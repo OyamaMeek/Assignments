@@ -15,9 +15,10 @@
   - `Python/src/word_helper.py` (+190 / -0，本地保留，不提交)
   - `Python/src/README.md` (+40 / -0，本地保留，不提交)
   - `Python/tests/test_word_helper.py` (+255 / -0，本地保留，不提交)
-  - `memory/*.md` (+41 / -0)
-  - `docs/CHANGELOG.md`
+  - `memory/*.md` (+47 / -0)
+  - `docs/CHANGELOG.md` (+23 / -0)
+  - `context/2026/12/15/22-18-14/对话.md` (+29 / -0)
 
-- **Git 提交**：待提交
+- **Git 提交**：`e27c7b2 docs: 记录按 Plan 完成背单词小助手初稿的任务`
 
 ---
