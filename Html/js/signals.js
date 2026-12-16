@@ -36,7 +36,20 @@ function updateDelay() {
   demo.classList.toggle("is-round-trip", trips === 2);
 }
 
+// 从首页的回望年份或链接参数带来的情景，打开页面时直接选中
+function restoreScene() {
+  const wanted = readSiteParam("scene") ?? String(readSiteState().year ?? "");
+  const input = document.getElementById(`scene-${wanted}`);
+  if (input) input.checked = true;
+}
+
+function handleDelayChange(event) {
+  updateDelay();
+  if (event.target.name === "scene") writeSiteState({ year: Number(event.target.value) });
+}
+
 const delayForm = document.getElementById("delay-form");
-delayForm.addEventListener("change", updateDelay);
+delayForm.addEventListener("change", handleDelayChange);
 delayForm.addEventListener("submit", (event) => event.preventDefault());
+restoreScene();
 updateDelay();

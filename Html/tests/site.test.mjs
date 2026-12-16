@@ -115,7 +115,7 @@ test("影像档案：照片网格与资料表同步切换", async () => {
   const { page, context, problems } = await openPage("gallery.html");
   for (const [topic, expected] of [["all", 6], ["planets", 4], ["earth", 2], ["all", 6]]) {
     await page.click(`[data-topic="${topic}"]`);
-    assert.equal(await page.$$eval("#gallery-grid > .card", (els) => els.length), expected);
+    assert.equal(await page.$$eval("#gallery-grid > .plate", (els) => els.length), expected);
     assert.equal(await page.$$eval("#gallery-body > tr", (els) => els.length), expected);
     assert.equal(await page.textContent("#gallery-count strong"), String(expected));
   }

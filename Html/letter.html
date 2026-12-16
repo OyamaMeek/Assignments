@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>写封回信 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -40,7 +44,7 @@
 
     <div class="split">
       <form class="form panel" id="letter-form" novalidate aria-describedby="letter-privacy">
-        <p class="callout small" id="letter-privacy">明信片只在本页预览，不向外发送，也不保存。页面不收集邮箱或其他联系方式。</p>
+        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。页面不收集邮箱或其他联系方式。</p>
 
         <div class="field">
           <label for="sender">署名</label>
@@ -85,7 +89,7 @@
         </div>
 
         <div class="field">
-          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我知道这张明信片只在本页预览，不会发送或保存</label>
+          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我知道这张明信片只在本机生成，不会上传或发送</label>
         </div>
 
         <p class="form-msg form-msg--error" id="letter-msg" role="alert" hidden></p>
@@ -100,12 +104,17 @@
         <h2 id="preview-title">明信片预览</h2>
         <p class="muted" id="preview-empty">填写左侧表单并生成后，明信片会显示在这里。</p>
         <article class="postcard" id="postcard" hidden>
+          <canvas class="postcard__art" id="postcard-art" width="1392" height="600" role="img" aria-label="明信片画面：按所选探测器和航程绘制的示意图，探测器航迹 1 号为实线、2 号为虚线"></canvas>
           <div class="postcard__stamp" id="postcard-stamp">深空来信<br>本地邮戳</div>
           <p class="postcard__to">收信人：<strong id="postcard-to"></strong><br>航程：<span id="postcard-topic"></span></p>
           <p class="postcard__body" id="postcard-body"></p>
           <p class="postcard__sign">—— <span id="postcard-sender"></span><br><time id="postcard-date"></time></p>
         </article>
         <p class="form-msg form-msg--success" id="preview-msg" role="status" hidden>明信片已在本页生成，没有发送到任何地方。</p>
+        <div class="postcard-actions" id="postcard-actions" hidden>
+          <button class="btn btn--primary" type="button" id="postcard-download">下载高清明信片（PNG）</button>
+          <p class="small muted" id="postcard-download-msg" aria-live="polite"></p>
+        </div>
       </section>
     </div>
   </main>
@@ -118,6 +127,10 @@
     </div>
   </footer>
 
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/postcard.js" defer></script>
   <script src="js/letter.js" defer></script>
 </body>
 </html>

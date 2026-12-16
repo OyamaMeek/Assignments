@@ -64,7 +64,9 @@ function currentStepIndex() {
 function markVisited(index) {
   const visited = new Set(readSiteState().visited ?? []);
   visited.add(JOURNEY_STEPS[index].page);
-  writeSiteState({ visited: [...visited], lastStep: JOURNEY_STEPS[index].page });
+  // 首页是目录：打开它不覆盖“上次读到哪一章”，否则首页的“继续上次”永远指向首页自己
+  const patch = index > 0 ? { lastStep: JOURNEY_STEPS[index].page } : {};
+  writeSiteState({ visited: [...visited], ...patch });
 }
 
 function createStepLink(step, direction) {
@@ -227,6 +229,8 @@ function initJourney() {
     renderJourneyEnd(index);
   }
   renderContinueLinks();
+  // 只在有脚本时才有用的入口（如全屏查看按钮），默认隐藏，脚本运行后再显示
+  for (const el of document.querySelectorAll("[data-needs-js]")) el.hidden = false;
   offerReadingPosition();
   addEventListener("scroll", handleScrollForPosition, { passive: true });
   addEventListener("pagehide", saveReadingPosition);

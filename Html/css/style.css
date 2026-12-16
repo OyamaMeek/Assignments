@@ -19,7 +19,14 @@
   12. 首页：飞掠场景
   13. 首页：两次回望、立意、栏目入口
   14. 栏目页组件：航线、信号、回信、说明面板、时间线
-  15. 响应式与减少动态
+  15. 全站：故事路线、继续阅读提示
+  16. 首页：三维拆解、立意、故事路线
+  17. 飞掠年表：星际航线图
+  18. 影像：展墙、查看器、详情页年份、寻找地球
+  19. 深空信号：宇宙尺度
+  20. 辅助页：找不到页面
+  21. 响应式与减少动态
+  两艘探测器另有固定的颜色与线型：1 号 #828fff 实线，2 号 #d6b26a 虚线。
 */
 
 /* ========== 1. 设计变量 ========== */
@@ -1690,6 +1697,21 @@ html.motion-reduce .flight__progress,
   color: var(--ink);
 }
 
+/* 明信片画面贴满卡片上半部分；邮戳像真邮戳一样盖在画面一角 */
+.postcard__art {
+  display: block;
+  width: calc(100% + var(--space-xl) * 2);
+  max-width: none;
+  height: auto;
+  margin: calc(var(--space-xl) * -1) calc(var(--space-xl) * -1) var(--space-lg);
+  border-bottom: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.postcard-actions {
+  margin-top: var(--space-md);
+}
+
 .postcard__stamp {
   position: absolute;
   top: var(--space-lg);
@@ -1812,7 +1834,7 @@ html.motion-reduce .flight__progress,
   font-size: 14px;
 }
 
-/* ========== 16. 全站：故事路线、继续阅读提示 ========== */
+/* ========== 15. 全站：故事路线、继续阅读提示 ========== */
 .journey-bar {
   border-bottom: 1px solid var(--hairline);
   background: var(--canvas);
@@ -2032,7 +2054,7 @@ main:not(.container) > .journey-end {
   }
 }
 
-/* ========== 17. 首页：三维拆解、立意、故事路线 ========== */
+/* ========== 16. 首页：三维拆解、立意、故事路线 ========== */
 .explorer {
   position: relative;
   display: grid;
@@ -2496,7 +2518,7 @@ body.has-immersive {
   }
 }
 
-/* ========== 18. 飞掠年表：星际航线图 ========== */
+/* ========== 17. 飞掠年表：星际航线图 ========== */
 .notice {
   margin: var(--space-lg) 0;
   padding: var(--space-sm) var(--space-md);
@@ -2928,6 +2950,7 @@ body.has-immersive {
 .atlas-chart {
   display: block;
   width: 100%;
+  max-width: 480px;
   height: auto;
 }
 
@@ -3053,7 +3076,936 @@ body.has-immersive {
   }
 }
 
-/* ========== 15. 响应式与减少动态 ========== */
+/* ========== 18. 影像：展墙、查看器、详情页年份、寻找地球 ========== */
+/* 展墙：照片装在深色卡纸里，下方是展签；大年份是每张展签的标记 */
+.exhibit {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--space-xxl) var(--space-xl);
+  margin: var(--space-xl) 0 var(--space-section);
+}
+
+.plate {
+  grid-column: span 4;
+  margin: 0;
+}
+
+.plate--landscape {
+  grid-column: span 8;
+}
+
+.plate--feature {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-xl);
+  align-items: end;
+}
+
+.plate:nth-child(3n + 2):not(.plate--feature) {
+  margin-top: var(--space-xxl);
+}
+
+.plate__frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: clamp(16px, 2.4vw, 32px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: #060608;
+  cursor: zoom-in;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.plate--landscape .plate__frame {
+  aspect-ratio: 16 / 9;
+}
+
+.plate--feature .plate__frame {
+  aspect-ratio: 1;
+}
+
+.plate__frame img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.plate__frame:hover {
+  border-color: var(--hairline-tertiary);
+  background: #0a0a0d;
+}
+
+.plate__label {
+  padding-top: var(--space-md);
+}
+
+.plate__year {
+  margin: 0;
+  color: var(--ink-tertiary);
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5vw, 64px);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.plate--v1 .plate__year {
+  color: color-mix(in srgb, var(--v1) 55%, var(--ink-tertiary));
+}
+
+.plate--v2 .plate__year {
+  color: color-mix(in srgb, var(--v2) 55%, var(--ink-tertiary));
+}
+
+.plate--feature .plate__year {
+  font-size: clamp(64px, 9vw, 120px);
+}
+
+.plate__label h3 {
+  margin: var(--space-xs) 0 var(--space-xxs);
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+.plate--feature .plate__label h3 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.plate__meta {
+  margin: 0 0 var(--space-sm);
+  color: var(--ink-subtle);
+  font-size: 13px;
+}
+
+.plate__label > p:not([class]) {
+  max-width: 34em;
+  margin: 0 0 var(--space-sm);
+  font-size: 15px;
+}
+
+html.has-viewer {
+  overflow: hidden;
+}
+
+/* 查看器：铺满窗口；照片区在左，资料在右，可隐藏资料让照片独占 */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.viewer::backdrop {
+  background: #000;
+}
+
+.viewer.is-info-hidden {
+  grid-template-columns: minmax(0, 1fr) 0;
+}
+
+.viewer__stage {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: none;
+}
+
+.viewer.is-zoomed .viewer__stage {
+  cursor: grab;
+}
+
+.viewer__img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  transform-origin: 50% 50%;
+  user-select: none;
+  image-rendering: auto;
+}
+
+.viewer.is-zoomed .viewer__img {
+  image-rendering: pixelated;
+}
+
+.viewer.is-loading .viewer__img,
+.viewer.is-error .viewer__img {
+  visibility: hidden;
+}
+
+.viewer__status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 28em;
+  margin: 0;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.viewer.is-error .viewer__status {
+  color: var(--error);
+}
+
+.viewer__bar {
+  display: flex;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-top: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+
+.viewer__counter {
+  margin: 0;
+  color: var(--ink-subtle);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.viewer__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.viewer__zoom {
+  min-width: 52px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+.viewer__button {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.viewer__button:hover {
+  background: var(--surface-4);
+}
+
+.viewer__button[aria-pressed="true"] {
+  border-color: var(--ink-subtle);
+  background: var(--surface-4);
+}
+
+.viewer__nav {
+  position: absolute;
+  top: 50%;
+  width: 52px;
+  height: 88px;
+  font-size: 34px;
+  line-height: 1;
+  transform: translateY(-50%);
+  background: rgba(15, 16, 17, 0.72);
+}
+
+.viewer__nav--prev {
+  left: var(--space-md);
+}
+
+.viewer__nav--next {
+  right: calc(340px + var(--space-md));
+}
+
+.viewer.is-info-hidden .viewer__nav--next {
+  right: var(--space-md);
+}
+
+.viewer__info {
+  grid-row: 1;
+  grid-column: 2;
+  padding: var(--space-xl) var(--space-lg);
+  border-left: 1px solid var(--hairline);
+  background: var(--canvas);
+  overflow-y: auto;
+}
+
+.viewer.is-info-hidden .viewer__info {
+  display: none;
+}
+
+.viewer__year {
+  margin: 0;
+  color: var(--ink-tertiary);
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 1;
+}
+
+.viewer__info h2 {
+  margin: var(--space-sm) 0;
+  padding: 0;
+  font-size: 28px;
+}
+
+.viewer__note {
+  color: var(--ink-muted);
+}
+
+.viewer__meta {
+  margin: var(--space-lg) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.viewer__meta div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+}
+
+.viewer__meta dt {
+  color: var(--ink-subtle);
+}
+
+.viewer__meta dd {
+  margin: 0;
+}
+
+.viewer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.viewer__keys {
+  margin-top: var(--space-lg);
+  color: var(--ink-tertiary);
+  font-size: 12px;
+}
+
+/* 详情页：标题上方的超大年份，像档案袋上的编号，标出这一页在航程中的位置 */
+.story-year {
+  display: block;
+  margin: var(--space-lg) 0 calc(var(--space-md) * -1);
+  color: #24262e;
+  font-family: var(--font-serif);
+  font-size: clamp(96px, 17vw, 208px);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.82;
+  user-select: none;
+}
+
+/* 详情页照片的全屏入口 */
+.photo-open {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-sm);
+}
+
+/* 寻找地球：提示刻度画在照片外框上，答案圆圈与放大框叠在照片上方，可整体撤下 */
+.finder__photo {
+  position: relative;
+  margin: var(--space-lg) var(--space-lg) var(--space-md);
+}
+
+.finder.is-ready .finder__photo img {
+  cursor: crosshair;
+}
+
+.finder__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.finder__photo.is-unmarked .finder__overlay,
+.finder__photo.is-unmarked .finder__guess {
+  display: none;
+}
+
+.finder__tick,
+.finder__box,
+.finder__ring,
+.finder__inset {
+  position: absolute;
+  display: none;
+}
+
+/* 横向范围：照片上沿外侧两条短刻度，之间连一条细线 */
+.finder__tick--x {
+  top: -14px;
+  left: calc(var(--earth-x) - 4.5%);
+  width: 9%;
+  height: 10px;
+  border: 1px solid var(--earth);
+  border-bottom: 0;
+}
+
+.finder__tick--y {
+  top: calc(var(--earth-y) - 4%);
+  left: -14px;
+  width: 10px;
+  height: 8%;
+  border: 1px solid var(--earth);
+  border-right: 0;
+}
+
+.finder__box {
+  top: calc(var(--earth-y) - 4%);
+  left: calc(var(--earth-x) - 4.5%);
+  width: 9%;
+  height: 8%;
+  border: 1px dashed rgba(127, 178, 255, 0.7);
+}
+
+.finder__photo.show-hint-1 .finder__tick--x,
+.finder__photo.show-hint-2 .finder__tick--y,
+.finder__photo.show-hint-3 .finder__box {
+  display: block;
+}
+
+.finder__ring {
+  top: var(--earth-y);
+  left: var(--earth-x);
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--earth);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(1, 1, 2, 0.5);
+}
+
+/* 局部放大框放在地球左上方，用细线连回圆圈 */
+.finder__inset {
+  top: calc(var(--earth-y) - 220px);
+  left: calc(var(--earth-x) - 220px);
+  width: 160px;
+  height: 160px;
+  border: 1px solid var(--earth);
+  border-radius: var(--radius-md);
+  background-color: #000;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.finder__inset::after {
+  content: "局部放大";
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  color: var(--earth);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.finder.is-revealed .finder__ring,
+.finder.is-revealed .finder__inset {
+  display: block;
+}
+
+.finder.is-revealed .finder__box,
+.finder.is-revealed .finder__tick {
+  display: none;
+}
+
+.finder__guess {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--warning);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.finder.is-revealed .finder__guess {
+  display: none;
+}
+
+.finder__lens {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid var(--hairline-tertiary);
+  border-radius: 50%;
+  background-color: #000;
+  background-repeat: no-repeat;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.finder__lens[hidden] {
+  display: none;
+}
+
+.finder__controls {
+  max-width: 640px;
+  margin: 0 auto var(--space-md);
+}
+
+.finder__feedback {
+  min-height: 3.2em;
+  margin: 0 0 var(--space-sm);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.finder__feedback[data-tone="near"] {
+  color: var(--warning);
+}
+
+.finder__feedback[data-tone="found"] {
+  color: var(--earth);
+}
+
+.finder__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+@media (max-width: 640px) {
+  .story-year {
+    margin-bottom: var(--space-xxs);
+  }
+
+  .finder__photo {
+    margin: var(--space-lg) var(--space-sm) var(--space-md);
+  }
+
+  .finder__inset {
+    top: calc(var(--earth-y) - 130px);
+    left: calc(var(--earth-x) - 120px);
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 900px) {
+  .plate,
+  .plate--landscape {
+    grid-column: span 6;
+  }
+
+  .plate--landscape {
+    grid-column: 1 / -1;
+  }
+
+  .plate--feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plate:nth-child(3n + 2):not(.plate--feature) {
+    margin-top: 0;
+  }
+
+  .viewer[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .viewer__info {
+    grid-row: 3;
+    grid-column: 1;
+    max-height: 34dvh;
+    padding: var(--space-md);
+    border-top: 1px solid var(--hairline);
+    border-left: 0;
+  }
+
+  .viewer__year {
+    display: none;
+  }
+
+  .viewer__info h2 {
+    margin-top: 0;
+    font-size: 20px;
+  }
+
+  .viewer__nav--next,
+  .viewer.is-info-hidden .viewer__nav--next {
+    right: var(--space-xs);
+  }
+
+  .viewer__nav--prev {
+    left: var(--space-xs);
+  }
+
+  .viewer__nav {
+    width: 40px;
+    height: 64px;
+  }
+
+  .viewer__bar {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .viewer__keys {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .exhibit {
+    gap: var(--space-xl);
+  }
+
+  .plate,
+  .plate--landscape {
+    grid-column: 1 / -1;
+  }
+
+  .viewer__counter {
+    display: none;
+  }
+
+  .viewer__tools {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .viewer__button {
+    min-width: 36px;
+    padding: 0 var(--space-xs);
+  }
+}
+
+/* ========== 19. 深空信号：宇宙尺度 ========== */
+.scale {
+  margin: var(--space-section) 0 0;
+}
+
+.scale > h2 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+.scale__intro {
+  max-width: var(--reading);
+  color: var(--ink-muted);
+}
+
+.scale__part {
+  margin-top: var(--space-xxl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--hairline);
+}
+
+.scale__part > p {
+  max-width: var(--reading);
+}
+
+.scale__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.scale__head h3 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+}
+
+/* 真实与示意用不同的标签外形：真实比例是实心，示意比例是虚线框 */
+.scale__kind {
+  padding: 2px 10px;
+  border: 1px dashed var(--hairline-tertiary);
+  border-radius: var(--radius-pill);
+  color: var(--ink-subtle);
+  font-size: 12px;
+}
+
+.scale__kind--real {
+  border: 1px solid var(--earth);
+  background: rgba(127, 178, 255, 0.12);
+  color: var(--earth);
+}
+
+.scale__svg {
+  display: block;
+  width: 100%;
+  height: 120px;
+  margin: var(--space-md) 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.scale__axis {
+  stroke: var(--hairline-tertiary);
+  stroke-width: 1;
+}
+
+.scale__earth {
+  fill: var(--earth);
+}
+
+.scale__tick {
+  stroke: var(--ink-subtle);
+  stroke-width: 1.5;
+}
+
+.scale__tick-label,
+.scale__mark-label {
+  fill: var(--ink-muted);
+  font-size: 12px;
+}
+
+.scale__beam {
+  stroke: var(--warning);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.scale__photon {
+  fill: #fff6d6;
+  filter: drop-shadow(0 0 6px var(--warning));
+}
+
+.scale__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.scale__controls input {
+  flex: 1 1 240px;
+  accent-color: var(--earth);
+}
+
+.scale__controls output {
+  min-width: 8em;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.scale__photon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.scale__clock {
+  margin: 0;
+  color: var(--ink-subtle);
+}
+
+.scale__clock output {
+  color: var(--warning);
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+/* 对数刻度：上方一行刻度，下面每个天体一行，圆点落在同一条刻度上的位置 */
+/* 刻度占左侧 62%，与每行文字的起点使用同一比例，右侧留给最远几行的文字 */
+.scale-log {
+  position: relative;
+  width: 62%;
+  height: 28px;
+  margin: var(--space-lg) 0 var(--space-xs);
+  border-bottom: 1px solid var(--hairline-strong);
+  color: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.scale-log span {
+  position: absolute;
+  bottom: 6px;
+  left: var(--pos);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.scale-log span:first-child {
+  transform: none;
+}
+
+.scale-log span:last-child {
+  transform: translateX(-100%);
+}
+
+.scale-log__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale-log__item {
+  position: relative;
+  padding: var(--space-sm) 0 var(--space-sm) calc(var(--pos) * 0.62);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.scale-log__item + .scale-log__item {
+  margin-top: 0;
+}
+
+.scale-log__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(var(--pos) * 0.62 - 10px);
+  border-top: 1px dotted var(--hairline-tertiary);
+}
+
+.scale-log__item::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  left: calc(var(--pos) * 0.62 - 12px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--earth);
+}
+
+.scale-log__name {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.scale-log__detail {
+  color: var(--ink-subtle);
+  font-size: 13px;
+}
+
+.model {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+  margin: var(--space-xl) 0;
+}
+
+.model div {
+  border-left: 1px solid var(--hairline-strong);
+  padding-left: var(--space-md);
+}
+
+.model dt {
+  color: var(--ink-subtle);
+  font-size: 13px;
+}
+
+.model dd {
+  margin: var(--space-xxs) 0 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.model strong {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .scale-log span:nth-child(even) {
+    display: none;
+  }
+
+  .scale-log {
+    width: 100%;
+  }
+
+  /* 窄屏：每行上方一条完整刻度，圆点标位置，文字从左排起 */
+  .scale-log__item {
+    padding: 22px 0 var(--space-sm);
+  }
+
+  .scale-log__item::before {
+    top: 12px;
+    width: 100%;
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .scale-log__item::after {
+    top: 8px;
+    left: calc(var(--pos) - 4px);
+  }
+
+  .model {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========== 20. 辅助页：找不到页面 ========== */
+.lost {
+  min-height: 70svh;
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+.lost__code {
+  margin: 0 0 calc(var(--space-md) * -1);
+  color: #24262e;
+  font-family: var(--font-serif);
+  font-size: clamp(120px, 24vw, 280px);
+  letter-spacing: -0.04em;
+  line-height: 0.82;
+}
+
+.lost > p:not([class]) {
+  max-width: 36em;
+}
+
+.lost__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-xl) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lost__links li + li {
+  margin-top: 0;
+}
+
+/* ========== 21. 响应式与减少动态 ========== */
 @media (max-width: 1024px) {
   .grid--3,
   .grid--4 {

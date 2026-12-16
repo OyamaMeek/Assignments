@@ -1,5 +1,4 @@
-// 交互 05：回信表单的本地校验与明信片预览
-const PROBES = { v1: "旅行者 1 号", v2: "旅行者 2 号" };
+// 交互 05：回信表单的本地校验与明信片预览；探测器名称来自 js/data.js
 const TOPICS = {
   "earth-moon": { label: "1977 · 地月合影", probes: ["v1"] },
   jupiter: { label: "1979 · 飞越木星", probes: ["v1", "v2"] },
@@ -70,6 +69,7 @@ function showError(name, text) {
 
 function hidePreview() {
   document.getElementById("postcard").hidden = true;
+  document.getElementById("postcard-actions").hidden = true;
   document.getElementById("preview-msg").hidden = true;
   document.getElementById("preview-empty").hidden = false;
 }
@@ -90,16 +90,20 @@ function showPostcard(form) {
   const probe = form.elements.probe.value;
   const topic = form.elements.topic.value;
   const date = document.getElementById("postcard-date");
-  document.getElementById("postcard-to").textContent = PROBES[probe];
+  document.getElementById("postcard-to").textContent = PROBES[probe].name;
   document.getElementById("postcard-topic").textContent = TOPICS[topic].label;
   document.getElementById("postcard-body").textContent = form.elements.message.value.trim();
   document.getElementById("postcard-sender").textContent = form.elements.sender.value.trim();
   date.dateTime = form.elements.letterDate.value;
   date.textContent = form.elements.letterDate.value;
   document.getElementById("postcard-stamp").style.color = form.elements.stampColor.value;
+  renderPostcardArt(probe, topic);
   document.getElementById("postcard").hidden = false;
+  document.getElementById("postcard-actions").hidden = false;
+  document.getElementById("postcard-download-msg").textContent = "";
   document.getElementById("preview-empty").hidden = true;
   document.getElementById("preview-msg").hidden = false;
+  window.playSoundCue?.("arrive");
 }
 
 function handleLetterSubmit(event) {
@@ -132,7 +136,16 @@ function updateCounter() {
   document.getElementById("message-count").textContent = `${length} / ${MESSAGE_MAX}`;
 }
 
+// 从航线图、照片页带来的探测器和航程，打开页面时直接选中
+function restoreLetterChoice(form) {
+  const probe = readSiteParam("probe");
+  const topic = readSiteParam("topic");
+  if (Object.hasOwn(PROBES, probe ?? "")) form.elements.probe.value = probe;
+  if (Object.hasOwn(TOPICS, topic ?? "")) form.elements.topic.value = topic;
+}
+
 const letterForm = document.getElementById("letter-form");
+restoreLetterChoice(letterForm);
 letterForm.addEventListener("submit", handleLetterSubmit);
 letterForm.addEventListener("input", handleLetterInput);
 letterForm.addEventListener("change", handleLetterInput);

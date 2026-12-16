@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>光带里的地球 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -35,15 +39,28 @@
 
     <article class="reading">
       <header class="page-head">
+        <span class="story-year" aria-hidden="true">1990</span>
         <p class="eyebrow">回望地球 · 第二张 · 1990 年</p>
         <h1>光带里的地球</h1>
         <p>照片里有几道光带，地球就藏在其中一条里。先别急着往下读，试着自己找一找。</p>
       </header>
 
-      <figure class="figure figure--photo figure--wide card">
+      <figure class="figure figure--photo figure--wide card finder" id="finder">
         <span class="card__badge card__badge--v1">1 号拍摄</span>
-        <img src="../images/pale-blue-dot.jpg" width="5230" height="5175"
-          alt="《暗淡蓝点》2020 年重制版：黑色背景上有几道彩色散射光带，地球是中心略偏右、光带中的一个淡蓝色小点">
+        <div class="finder__photo">
+          <img src="../images/pale-blue-dot.jpg" width="5230" height="5175"
+            alt="《暗淡蓝点》2020 年重制版：黑色背景上有几道彩色散射光带，地球是中心略偏右、光带中的一个淡蓝色小点">
+        </div>
+        <div class="finder__controls" hidden>
+          <p class="finder__feedback" id="finder-feedback" aria-live="polite"></p>
+          <div class="finder__buttons">
+            <button class="btn btn--small" type="button" data-finder="hint">给我一条提示</button>
+            <button class="btn btn--small" type="button" data-finder="answer">显示答案</button>
+            <button class="btn btn--small" type="button" data-finder="marks" aria-pressed="true" hidden>隐藏标记，看原图</button>
+            <button class="btn btn--small" type="button" data-finder="reset">重新找</button>
+            <button class="btn btn--small" type="button" data-view="PIA23645">全屏放大查看原图</button>
+          </div>
+        </div>
         <figcaption>
           <strong>暗淡蓝点（2020 年重制版）</strong>。旅行者 1 号拍摄于 <time datetime="1990-02-14">1990 年 2 月 14 日</time>，距离约 60 亿千米。2020 年用现代图像处理软件重新处理。
           <span class="credit">图：NASA/JPL-Caltech · <a href="https://science.nasa.gov/resource/voyager-pale-blue-dot-download/" target="_blank" rel="noopener noreferrer">PIA23645</a></span>
@@ -54,9 +71,9 @@
       <ol>
         <li>先找画面<strong>中心</strong>，再稍微往<strong>右</strong>看。</li>
         <li>那里有一条贯穿画面的光带。</li>
-        <li>光带里有一个淡蓝色的小亮点，那就是地球。它在相机里只有大约一个像素大。</li>
+        <li>光带里有一个淡蓝色的小亮点，那就是地球。拍摄时它在相机里还不到一个像素，NASA 估算约为 0.12 像素。</li>
       </ol>
-      <p>如果在手机上看不清，可以用双指放大照片。网页没有在照片上加任何标记，照片内容保持原样。</p>
+      <p>照片本身没有任何标注：提示刻度、答案圆圈和放大框都是叠在照片上方的一层，点“隐藏标记，看原图”就会全部撤下。在手机上可以用“全屏放大查看原图”，用双指放大。</p>
 
       <h2>光带从哪里来</h2>
       <p>拍摄时，旅行者 1 号要回头看地球，而从它的位置看，地球离太阳很近。相机指向太阳附近，阳光在相机的光学系统里来回反射、散射，就在画面上留下了这几道光带。地球恰好落在其中一条里，NASA 把它形容为“散射阳光中的一点”。光带不是太空中真实存在的东西，而是拍摄条件造成的。</p>
@@ -97,6 +114,11 @@
     </div>
   </footer>
 
+  <script src="../js/data.js" defer></script>
+  <script src="../js/site.js" defer></script>
+  <script src="../js/sound.js" defer></script>
+  <script src="../js/viewer.js" defer></script>
+  <script src="../js/find-earth.js" defer></script>
   <script src="../js/notes.js" defer></script>
 </body>
 </html>

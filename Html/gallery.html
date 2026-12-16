@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>影像档案 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -35,8 +39,9 @@
     <header class="page-head">
       <p class="eyebrow">问题二 · 它看到了什么？</p>
       <h1>六张从深空传回的照片</h1>
-      <p>四张拍自行星系统，两张回望地球。每张照片都注明拍摄日期、拍摄它的探测器和 NASA 影像编号，点编号可以查看 NASA Science 上的原始资料页。</p>
+      <p>四张拍自行星系统，两张回望地球。点任意一张照片进入全屏展厅，可以放大到原图细节、逐张浏览，并查看拍摄日期、拍摄位置和处理方式。</p>
     </header>
+    <noscript><p class="notice">筛选和全屏查看需要 JavaScript。下方资料索引列出了全部六张照片，可以直接阅读。</p></noscript>
 
     <div class="filters">
       <fieldset>
@@ -50,7 +55,7 @@
     </div>
     <p class="result-count" id="gallery-count" aria-live="polite">显示 <strong>6</strong> 张照片</p>
 
-    <div class="grid grid--3" id="gallery-grid"></div>
+    <div class="exhibit" id="gallery-grid" data-view-scope></div>
 
     <section class="section--tight" aria-labelledby="index-title">
       <h2 id="index-title">资料索引</h2>
@@ -89,6 +94,10 @@
     </div>
   </footer>
 
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/viewer.js" defer></script>
   <script src="js/gallery.js" defer></script>
 </body>
 </html>
