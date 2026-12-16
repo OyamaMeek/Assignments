@@ -1,29 +1,19 @@
 import {
   ACESFilmicToneMapping,
   AmbientLight,
-  BackSide,
   Box3,
-  BufferGeometry,
   Color,
   DirectionalLight,
-  Float32BufferAttribute,
   Group,
   MathUtils,
-  Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
-  PMREMGenerator,
-  Points,
-  PointsMaterial,
   Scene,
-  SphereGeometry,
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
 } from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import voyagerBytes from "./models/voyager.glb";
-import saturnBytes from "./models/saturn.glb";
+import { loadVoyager, loadSaturn, createEnvironment, createStars } from "./assets.js";
 import {
   PROBE_QUATERNION,
   SUN_DIR,
@@ -86,60 +76,11 @@ function scrollProgress() {
   return MathUtils.clamp(-rect.top / scrollable, 0, 1);
 }
 
-function parseModel(loader, bytes) {
-  const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  return loader.parseAsync(buffer, "");
-}
-
-// 太空里没有天空光：用黑色背景加一个小而亮的“太阳”生成环境贴图，只为金属表面提供高光
-function createEnvironment(renderer) {
-  const envScene = new Scene();
-  envScene.add(new Mesh(new SphereGeometry(100, 32, 16), new MeshBasicMaterial({ color: 0x020203, side: BackSide })));
-  const sun = new Mesh(new SphereGeometry(6, 16, 8), new MeshBasicMaterial({ color: new Color(40, 36, 30) }));
-  sun.position.copy(SUN_DIR).multiplyScalar(80);
-  envScene.add(sun);
-  const pmrem = new PMREMGenerator(renderer);
-  const texture = pmrem.fromScene(envScene, 0.02).texture;
-  pmrem.dispose();
-  return texture;
-}
-
-function createStars() {
-  const count = window.innerWidth < 768 ? 1800 : 3200;
-  const positions = [];
-  const colors = [];
-  const v = new Vector3();
-  for (let i = 0; i < count; i++) {
-    v.randomDirection().multiplyScalar(30000);
-    positions.push(v.x, v.y, v.z);
-    const b = 0.35 + Math.random() ** 3 * 0.65;
-    colors.push(b, b, b * (0.92 + Math.random() * 0.12));
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
-  return new Points(geometry, new PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, depthWrite: false }));
-}
-
 function prepareVoyager(gltf) {
-  const model = gltf.scene;
+  const model = gltf.scene.clone(true);
   const box = new Box3().setFromObject(model);
   const center = box.getCenter(new Vector3());
   model.position.sub(center);
-  model.traverse((child) => {
-    if (!child.isMesh) return;
-    // 模型根节点自带一个没有材质的方块辅助网格，不属于探测器外形；只隐藏它本身，保留子节点
-    if (!child.material.map && child.material.name === "") {
-      child.material = new MeshBasicMaterial({ visible: false });
-      return;
-    }
-    // 金色隔热层与铝结构：适度提高金属度，让日光沿机身移动时出现高光
-    if (child.material.name === "tex_01") {
-      child.material.metalness = 0.55;
-      child.material.roughness = 0.38;
-    }
-    child.material.envMapIntensity = 1.2;
-  });
   const probe = new Group();
   probe.add(model);
   probe.quaternion.copy(PROBE_QUATERNION);
@@ -184,16 +125,15 @@ async function buildScene() {
 
   const scene = new Scene();
   scene.background = new Color(0x000000);
-  scene.environment = createEnvironment(renderer);
+  scene.environment = createEnvironment(renderer, SUN_DIR);
 
   const sunLight = new DirectionalLight(0xfff4e6, 3.2);
   sunLight.position.copy(SUN_DIR).multiplyScalar(10000);
   scene.add(sunLight, sunLight.target);
   scene.add(new AmbientLight(0x6f7a99, 0.12));
-  scene.add(createStars());
+  scene.add(createStars(window.innerWidth < 768 ? 1800 : 3200, 30000));
 
-  const loader = new GLTFLoader();
-  const [voyagerGltf, saturnGltf] = await Promise.all([parseModel(loader, voyagerBytes), parseModel(loader, saturnBytes)]);
+  const [voyagerGltf, saturnGltf] = await Promise.all([loadVoyager(), loadSaturn()]);
   const probe = prepareVoyager(voyagerGltf);
   const saturn = prepareSaturn(saturnGltf);
   scene.add(saturn, probe);
@@ -244,6 +184,8 @@ function updateOverlay() {
   for (const caption of captions) {
     const active = p >= Number(caption.dataset.from) && p < Number(caption.dataset.to);
     caption.classList.toggle("is-active", active);
+    // 看不见的字幕不接收焦点，Tab 不会停在透明的链接上
+    caption.inert = !active;
   }
 }
 
@@ -391,7 +333,9 @@ async function start() {
   try {
     await buildScene();
   } catch (error) {
-    root.classList.add("is-fallback");
+    // 失败后改用与减少动态相同的静态版式：取消长滚动段，封面在上、全部字幕按普通流排列
+    root.classList.add("is-fallback", "is-static");
+    for (const caption of captions) caption.inert = false;
     showStatus(error.message === "NO_WEBGL2"
       ? "三维未加载：当前浏览器不支持 WebGL 2。封面、文字和下方照片不受影响。"
       : `三维未加载：模型解析失败（${error.message}）。封面、文字和下方照片不受影响。`);
@@ -431,6 +375,7 @@ function handleOpenClick() {
 
 if (state.staticMode) {
   // 减少动态：先只显示静帧和全部文字，读者主动点开后才加载可拖动查看的三维场景
+  root.classList.add("is-static");
   openButton.hidden = false;
   openButton.addEventListener("click", handleOpenClick);
   pauseButton.hidden = true;

@@ -1,14 +1,4 @@
-// 交互 02：按探测器和行星两个条件筛选六次飞掠
-const FLYBYS = [
-  { month: "1979-03", label: "1979 年 3 月", probe: "v1", planet: "jupiter", planetName: "木星", clue: "木卫一边缘向外升起的喷发羽流", link: "pages/jupiter.html#v1" },
-  { month: "1979-07", label: "1979 年 7 月", probe: "v2", planet: "jupiter", planetName: "木星", clue: "第二次飞掠如何继续观察卫星与行星环", link: "pages/jupiter.html#v2" },
-  { month: "1980-11", label: "1980 年 11 月", probe: "v1", planet: "saturn", planetName: "土星", clue: "近距离观测土卫六与后续航向的关系", link: "pages/saturn.html#v1" },
-  { month: "1981-08", label: "1981 年 8 月", probe: "v2", planet: "saturn", planetName: "土星", clue: "B 环的辐条和通往天王星的航线", link: "pages/saturn.html#v2" },
-  { month: "1986-01", label: "1986 年 1 月", probe: "v2", planet: "uranus", planetName: "天王星", clue: "明亮背景前的暗环轮廓", link: "pages/uranus.html#v2" },
-  { month: "1989-08", label: "1989 年 8 月", probe: "v2", planet: "neptune", planetName: "海王星", clue: "大暗斑附近的亮云与随后对海卫一的观测", link: "pages/neptune.html#v2" },
-];
-
-const PROBE_NAMES = { v1: "旅行者 1 号", v2: "旅行者 2 号" };
+// 交互 02：按探测器和行星两个条件筛选六次飞掠。六条记录 FLYBYS 在 js/data.js，航线图读取同一份数据
 const filterState = { probe: "all", planet: "all" };
 
 function createFlybyItem(flyby) {
@@ -21,7 +11,7 @@ function createFlybyItem(flyby) {
 
   const body = document.createElement("div");
   const title = document.createElement("h3");
-  title.textContent = `${flyby.planetName} · ${PROBE_NAMES[flyby.probe]}`;
+  title.textContent = `${flyby.planetName} · ${PROBES[flyby.probe].name}`;
   const clue = document.createElement("p");
   clue.textContent = flyby.clue;
   body.appendChild(title);
@@ -81,22 +71,41 @@ function renderFlybys() {
   for (const button of document.querySelectorAll("[data-planet]")) {
     button.setAttribute("aria-pressed", String(button.dataset.planet === filterState.planet));
   }
+  // 航线图在 routemap.js 中，加载后同步高亮；所选条件写入跨页状态
+  if (typeof syncRouteMap === "function") syncRouteMap();
+  writeSiteState({
+    flybyProbe: filterState.probe,
+    flybyPlanet: filterState.planet,
+    planet: filterState.planet === "all" ? readSiteState().planet : filterState.planet,
+  });
+}
+
+// 年表按钮与航线图共用的入口
+function setFlybyFilter(probe, planet) {
+  filterState.probe = probe;
+  filterState.planet = planet;
+  renderFlybys();
 }
 
 function handleProbeClick(event) {
-  filterState.probe = event.currentTarget.dataset.probe;
-  renderFlybys();
+  setFlybyFilter(event.currentTarget.dataset.probe, filterState.planet);
 }
 
 function handlePlanetClick(event) {
-  filterState.planet = event.currentTarget.dataset.planet;
-  renderFlybys();
+  setFlybyFilter(filterState.probe, event.currentTarget.dataset.planet);
 }
 
 function clearFilters() {
-  filterState.probe = "all";
-  filterState.planet = "all";
-  renderFlybys();
+  setFlybyFilter("all", "all");
+}
+
+// 从其他页面带着行星或探测器进入时（如 flybys.html?planet=saturn），按参数打开；否则恢复上次的两个条件
+function restoreFilters() {
+  const saved = readSiteState();
+  const planet = readSiteParam("planet") ?? saved.flybyPlanet;
+  const probe = readSiteParam("probe") ?? saved.flybyProbe;
+  if (planet && Object.hasOwn(PLANETS, planet) && planet !== "earth") filterState.planet = planet;
+  if (probe && (probe === "all" || Object.hasOwn(PROBES, probe))) filterState.probe = probe;
 }
 
 for (const button of document.querySelectorAll("[data-probe]")) {
@@ -106,4 +115,5 @@ for (const button of document.querySelectorAll("[data-planet]")) {
   button.addEventListener("click", handlePlanetClick);
 }
 document.getElementById("flyby-clear").addEventListener("click", clearFilters);
+restoreFilters();
 renderFlybys();

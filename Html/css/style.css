@@ -43,9 +43,17 @@
   --error: #eb5757;
   --warning: #f2c94c;
 
+  /* 两艘探测器：颜色之外还用实线/虚线区分；地球用暗淡蓝点的颜色 */
+  --v1: #828fff;
+  --v2: #d6b26a;
+  --earth: #7fb2ff;
+
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+  /* 展示标题与信件用系统宋体：主题是“来信”，衬线让标题像信纸上的字；界面控件仍用无衬线 */
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --space-xxs: 4px;
   --space-xs: 8px;
@@ -80,6 +88,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--canvas);
   color: var(--ink-muted);
   font-family: var(--font-sans);
@@ -160,14 +169,20 @@ h4 {
   letter-spacing: -0.02em;
 }
 
+h1,
+h2 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.01em;
+}
+
 h1 {
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.1;
+  font-size: clamp(38px, 5.4vw, 64px);
+  line-height: 1.12;
 }
 
 h2 {
-  font-size: clamp(28px, 3.4vw, 40px);
-  line-height: 1.15;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.2;
 }
 
 h3 {
@@ -342,11 +357,46 @@ img {
 }
 
 .site-header .container {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   min-height: var(--header-h);
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+/* 声音开关：由 js/sound.js 插入页头，按下状态同时改变文字与图标颜色 */
+.sound-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-subtle);
+  font: 500 12px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--ink);
+}
+
+.sound-toggle[aria-pressed="true"] svg {
+  color: var(--primary-hover);
 }
 
 /* 品牌组合：旅行者号剪影（images/brand-mark.svg）+ 细线分隔 + 宽字距字标 */
@@ -1200,10 +1250,113 @@ fieldset.is-invalid {
   background: var(--primary-hover);
 }
 
-/* ========== 13. 首页：两次回望、立意、栏目入口 ========== */
-.lookback {
-  padding: var(--space-section) 0;
+/* 加载中：文字下方一条往返移动的细线，表示正在解析模型 */
+.flight__status:not(:empty)::after,
+.explorer__status:not(:empty)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: var(--space-sm);
+  background: linear-gradient(90deg, transparent, var(--primary-hover), transparent) 0 0 / 40% 100% no-repeat;
+  animation: loading-sweep 1.4s ease-in-out infinite;
+}
+
+.flight.is-fallback .flight__status::after,
+.explorer.is-fallback .explorer__status::after {
+  display: none;
+}
+
+@keyframes loading-sweep {
+  from { background-position: -40% 0; }
+  to { background-position: 140% 0; }
+}
+
+/* 静态版式：没有脚本、减少动态、三维加载失败三种情况共用。
+   取消 420vh 的长滚动段，静帧在上，全部字幕按普通流排在下方，不会留下大段空白 */
+html:not(.js) .flight,
+html.motion-reduce .flight,
+.flight.is-static {
+  height: auto;
+}
+
+html:not(.js) .flight__sticky,
+html.motion-reduce .flight__sticky,
+.flight.is-static .flight__sticky {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+html:not(.js) .flight__stage,
+html.motion-reduce .flight__stage,
+.flight.is-static .flight__stage {
+  position: relative;
+  height: 72vh;
+  height: 72svh;
+}
+
+html:not(.js) .flight__overlay,
+html.motion-reduce .flight__overlay,
+.flight.is-static .flight__overlay {
+  position: static;
+  display: block;
+  padding: var(--space-lg) 0 var(--space-xxl);
   background: var(--canvas);
+}
+
+html:not(.js) .flight__captions,
+html.motion-reduce .flight__captions,
+.flight.is-static .flight__captions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+  min-height: 0;
+  margin-top: var(--space-lg);
+}
+
+html:not(.js) .caption,
+html.motion-reduce .caption,
+.flight.is-static .caption {
+  position: static;
+  max-width: none;
+  border-color: var(--hairline);
+  background: var(--surface-1);
+  text-align: left;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+html:not(.js) .caption--final h2,
+html.motion-reduce .caption--final h2,
+.flight.is-static .caption--final h2 {
+  font-size: 22px;
+}
+
+html:not(.js) .flight__shade,
+html:not(.js) .flight__progress,
+html.motion-reduce .flight__shade,
+html.motion-reduce .flight__progress,
+.flight.is-static .flight__shade,
+.flight.is-static .flight__progress {
+  display: none;
+}
+
+/* 静态版式下状态说明放在静帧中央，与封面同框 */
+.flight.is-static .flight__status {
+  top: 36svh;
+}
+
+/* ========== 13. 首页：两次回望、立意、栏目入口 ========== */
+/* 两次回望：纯黑“暗房”，两个超大年份本身就是切换按钮 */
+.lookback {
+  padding: 120px 0 var(--space-section);
+  border-top: 1px solid var(--hairline);
+  background: #000000;
+}
+
+.lookback__head h2 {
+  font-size: clamp(40px, 6vw, 76px);
 }
 
 .lookback__head h2:focus {
@@ -1211,28 +1364,101 @@ fieldset.is-invalid {
 }
 
 .lookback__switch {
-  margin: var(--space-lg) 0;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  margin: var(--space-xxl) 0 var(--space-xl);
+}
+
+.year-toggle {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-tertiary);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.year-toggle__num {
+  font-size: clamp(64px, 10vw, 128px);
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s var(--ease-out);
+}
+
+.year-toggle__label {
+  font-size: 13px;
+}
+
+.year-toggle:hover {
+  color: var(--ink-subtle);
+}
+
+/* 选中：数字变亮，标签前加实心点，不只依靠颜色 */
+.year-toggle[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.year-toggle[aria-pressed="true"] .year-toggle__label::before {
+  content: "● ";
+  color: var(--earth);
+}
+
+.lookback__span {
+  flex: 0 1 220px;
+  margin-bottom: 26px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--hairline-strong);
+  color: var(--ink-tertiary);
+  font-size: 12px;
+  text-align: center;
 }
 
 .lookback__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: var(--space-xl);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: var(--space-xxl);
   align-items: start;
 }
 
 .lookback__photo {
   margin: 0;
-  padding: var(--space-md);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-xl);
   background: #000000;
 }
 
 .lookback__photo img {
   width: 100%;
-  max-height: 78vh;
+  max-height: 82vh;
   object-fit: contain;
+  object-position: left top;
+}
+
+.bignum {
+  margin: 0 0 var(--space-xl);
+  color: var(--ink);
+}
+
+.bignum__value {
+  display: block;
+  font-size: clamp(96px, 11vw, 168px);
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bignum__unit {
+  display: block;
+  margin-top: var(--space-sm);
+  color: var(--ink-subtle);
+  font-size: 18px;
+  letter-spacing: 0.3em;
 }
 
 .lookback__photo figcaption {
@@ -1586,6 +1812,1247 @@ fieldset.is-invalid {
   font-size: 14px;
 }
 
+/* ========== 16. 全站：故事路线、继续阅读提示 ========== */
+.journey-bar {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+
+.journey-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  min-height: 44px;
+}
+
+.journey-bar__where {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 10px;
+  max-width: 46%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.journey-bar__chapter {
+  color: var(--ink-subtle);
+}
+
+.journey-track {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  min-width: 60px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-track__step {
+  flex: 1;
+  margin: 0;
+}
+
+.journey-track li + li {
+  margin-top: 0;
+}
+
+.journey-track__step.is-chapter-start {
+  margin-left: 7px;
+}
+
+/* 每一格是一个可点的步骤：上下留出点击范围，中间画 3px 细条 */
+.journey-track__step a {
+  display: block;
+  height: 15px;
+  padding: 6px 0;
+  background: var(--hairline-strong) content-box;
+}
+
+.journey-track__step.is-visited a {
+  background-color: var(--ink-tertiary);
+}
+
+.journey-track__step.is-current a {
+  background-color: var(--primary-hover);
+}
+
+.journey-track__step a:hover {
+  background-color: var(--ink-subtle);
+}
+
+.journey-bar__nav {
+  display: flex;
+  flex: none;
+  gap: var(--space-xxs);
+}
+
+.journey-bar__btn {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--ink-subtle);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.journey-bar__btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.journey-bar__btn--next {
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+.journey-end {
+  margin-top: var(--space-section);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--hairline);
+}
+
+main:not(.container) > .journey-end {
+  padding-right: var(--space-lg);
+  padding-left: var(--space-lg);
+}
+
+.journey-end__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: end;
+  max-width: var(--content);
+  margin: 0 auto;
+}
+
+.journey-end__done {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-subtle);
+}
+
+.journey-link {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.journey-link--next {
+  padding: var(--space-xl);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  transition: border-color 0.2s;
+}
+
+.journey-link--next:hover {
+  border-color: var(--primary);
+  color: var(--ink);
+}
+
+.journey-link--prev {
+  padding: var(--space-lg) 0;
+}
+
+.journey-link--prev:hover {
+  color: var(--primary-hover);
+}
+
+.journey-link__kicker {
+  color: var(--ink-subtle);
+  font-size: 13px;
+}
+
+.journey-link__label {
+  font-size: 18px;
+}
+
+.journey-link--next .journey-link__label {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.journey-link__teaser {
+  color: var(--ink-muted);
+}
+
+.resume-toast {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(20, 21, 22, 0.96);
+  color: var(--ink-muted);
+  font-size: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 640px) {
+  .journey-bar__inner {
+    flex-wrap: wrap;
+    gap: 0 var(--space-md);
+    padding-top: var(--space-xs);
+  }
+
+  .journey-bar__where {
+    flex: 1;
+    max-width: none;
+  }
+
+  .journey-track {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .journey-end__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-link--next {
+    padding: var(--space-lg);
+  }
+}
+
+/* ========== 17. 首页：三维拆解、立意、故事路线 ========== */
+.explorer {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(max(0px, (100vw - var(--content)) / 2) + 440px) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  border-top: 1px solid var(--hairline);
+  background: #000000;
+  overflow: hidden;
+}
+
+.explorer__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.explorer__canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.8s ease;
+}
+
+.explorer__canvas:active {
+  cursor: grabbing;
+}
+
+.explorer.is-ready .explorer__canvas {
+  opacity: 1;
+}
+
+.explorer__hotspots {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.explorer__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  padding: 0;
+  border: 1px solid rgba(247, 248, 248, 0.8);
+  border-radius: 50%;
+  background: rgba(1, 1, 2, 0.45);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.explorer__marker::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.explorer__marker:hover {
+  border-color: var(--primary-hover);
+}
+
+/* 被机身挡住的部件：热点变淡，提示需要转到另一侧 */
+.explorer__marker.is-occluded {
+  opacity: 0.3;
+}
+
+.explorer__marker.is-selected {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 5px rgba(130, 143, 255, 0.22);
+}
+
+.explorer__marker.is-selected::after {
+  background: var(--primary-hover);
+}
+
+.explorer__rail {
+  position: relative;
+  z-index: 2;
+  padding: 96px var(--space-lg) var(--space-xl) max(var(--space-lg), calc((100vw - var(--content)) / 2 + var(--space-lg)));
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.94) 72%, rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.explorer__rail > * {
+  pointer-events: auto;
+}
+
+.explorer__rail h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+}
+
+.explorer__intro {
+  color: var(--ink-subtle);
+  font-size: 14px;
+}
+
+.explorer__parts {
+  margin: var(--space-lg) 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+}
+
+.explorer__part {
+  margin: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.explorer__part + .explorer__part {
+  margin-top: 0;
+}
+
+.explorer__part button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 500 15px/1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explorer__part button::after {
+  content: "+";
+  color: var(--ink-tertiary);
+}
+
+.explorer__part button:hover {
+  color: var(--ink);
+}
+
+.explorer__part button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.explorer__part button[aria-pressed="true"]::after {
+  content: "●";
+  color: var(--primary-hover);
+}
+
+/* 有脚本时说明显示在右侧面板；没有脚本时按普通列表直接阅读 */
+html.js .explorer__desc {
+  display: none;
+}
+
+.explorer__desc {
+  padding-bottom: var(--space-sm);
+  font-size: 14px;
+}
+
+.explorer__credit {
+  color: var(--ink-tertiary);
+  font-size: 12px;
+}
+
+.explorer__info {
+  position: absolute;
+  right: var(--space-lg);
+  bottom: 84px;
+  z-index: 2;
+  width: min(400px, calc(100% - 48px));
+  padding: var(--space-lg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(15, 16, 17, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.explorer__info-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.explorer__info-body p {
+  font-size: 15px;
+}
+
+.explorer__info-body > :last-child {
+  margin-bottom: 0;
+}
+
+.explorer__tools {
+  position: absolute;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 2;
+  display: flex;
+  gap: var(--space-xxs);
+}
+
+.explorer__tools .btn {
+  min-width: 36px;
+  background: rgba(15, 16, 17, 0.85);
+}
+
+.explorer__tools .btn[aria-pressed="true"] {
+  border-color: var(--primary);
+}
+
+.explorer.is-fallback .explorer__tools {
+  display: none;
+}
+
+.explorer__status {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 200px);
+  z-index: 3;
+  max-width: 360px;
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(15, 16, 17, 0.92);
+  color: var(--ink-muted);
+  font-size: 14px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* 沉浸观赏：铺满窗口（或全屏），只留部件说明与控制按钮 */
+.explorer.is-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: block;
+  min-height: 0;
+  border: 0;
+}
+
+.explorer.is-immersive .explorer__rail {
+  display: none;
+}
+
+body.has-immersive {
+  overflow: hidden;
+}
+
+.idea__quote {
+  max-width: 30em;
+  margin: 0 0 var(--space-xxl);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.75;
+}
+
+.idea__quote p:last-child {
+  margin-bottom: 0;
+  color: var(--ink-muted);
+  font-size: 0.7em;
+  line-height: 1.9;
+}
+
+.idea .questions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.idea .questions li + li {
+  margin-top: 0;
+}
+
+.idea .questions strong {
+  display: block;
+  margin-bottom: var(--space-xxs);
+  font-size: 18px;
+}
+
+.route__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.route__head h2 {
+  margin-bottom: 0;
+}
+
+.route__head .btn-row {
+  margin: 0;
+}
+
+.route__list {
+  margin: var(--space-xxl) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: chapter;
+}
+
+/* 每一章一行：章号、年代、标题与一句话；整行可点；“已读”角标相对整行定位 */
+.route__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 160px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: baseline;
+  margin: 0;
+  padding: var(--space-lg) 88px var(--space-lg) 0;
+  border-top: 1px solid var(--hairline);
+  counter-increment: chapter;
+}
+
+.route__item + .route__item {
+  margin-top: 0;
+}
+
+.route__item:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.route__item::before {
+  content: counter(chapter, decimal-leading-zero);
+  color: var(--ink-tertiary);
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.route__item:hover::before {
+  color: var(--primary-hover);
+}
+
+.route__year {
+  color: var(--ink-subtle);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.route__item h3 {
+  margin-bottom: 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+}
+
+.route__item h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.route__item h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.route__item p {
+  margin: 0;
+  color: var(--ink-subtle);
+}
+
+.route__badge {
+  position: absolute;
+  top: calc(var(--space-lg) + 6px);
+  right: 0;
+  display: none;
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink-subtle);
+  font-size: 12px;
+}
+
+.route__badge::before {
+  content: "✓ ";
+  color: var(--primary-hover);
+}
+
+.route__item.is-visited .route__badge {
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .explorer {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .explorer__stage {
+    position: relative;
+    height: 70vh;
+    height: 70svh;
+  }
+
+  .explorer__tools {
+    top: calc(70svh - 52px);
+    bottom: auto;
+    left: var(--space-md);
+    right: auto;
+  }
+
+  .explorer__info {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: 1;
+    width: auto;
+    margin: 0 var(--space-md);
+  }
+
+  .explorer__rail {
+    order: 2;
+    padding: var(--space-xl) var(--space-lg);
+    background: #000000;
+  }
+
+  .explorer__status {
+    top: 35svh;
+    left: 50%;
+    width: calc(100% - 48px);
+  }
+
+  .explorer.is-immersive .explorer__stage {
+    position: absolute;
+    height: 100%;
+  }
+
+  .explorer.is-immersive .explorer__info {
+    position: absolute;
+    right: var(--space-md);
+    bottom: 64px;
+    left: var(--space-md);
+    margin: 0;
+  }
+
+  .explorer.is-immersive .explorer__tools {
+    top: auto;
+    bottom: var(--space-md);
+  }
+
+  .idea .questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route__item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--space-xxs) var(--space-md);
+    padding-right: 64px;
+  }
+
+  .route__item::before {
+    grid-row: span 2;
+    font-size: 26px;
+  }
+}
+
+/* ========== 18. 飞掠年表：星际航线图 ========== */
+.notice {
+  margin: var(--space-lg) 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* 航线图贴满视口宽度，像一块观测屏；右侧是控制与说明 */
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  width: 100vw;
+  margin: var(--space-xl) 0 var(--space-xxl) calc(50% - 50vw);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+
+.atlas[hidden] {
+  display: none;
+}
+
+.atlas__stage {
+  position: relative;
+  min-height: min(82svh, 820px);
+  border-right: 1px solid var(--hairline);
+  background: radial-gradient(circle at 50% 50%, #0b0d18 0, var(--canvas) 70%);
+}
+
+.atlas__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  --label-size: 12px;
+}
+
+.atlas__svg:active {
+  cursor: grabbing;
+}
+
+.atlas__overlay {
+  position: absolute;
+  top: var(--space-lg);
+  left: max(var(--space-lg), calc((100vw - var(--content)) / 2 + var(--space-lg)));
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.atlas__overlay h2 {
+  margin: 0 0 var(--space-xs);
+  padding: 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+
+.atlas__desc {
+  margin: 0;
+  color: var(--ink-subtle);
+  font-size: 13px;
+}
+
+.atlas__zoom {
+  position: absolute;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.atlas__zoom-level {
+  order: -1;
+  margin-right: var(--space-xs);
+  color: var(--ink-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.atlas__hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: rgba(1, 1, 2, 0.86);
+  color: var(--ink);
+  font-size: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.atlas__legend {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: max(var(--space-lg), calc((100vw - var(--content)) / 2 + var(--space-lg)));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  color: var(--ink-subtle);
+  font-size: 12px;
+  list-style: none;
+  pointer-events: none;
+}
+
+.atlas__legend li + li {
+  margin-top: 0;
+}
+
+.atlas__legend-v1 {
+  color: var(--v1);
+}
+
+.atlas__legend-v2 {
+  color: var(--v2);
+}
+
+/* 地图元素：线宽用 non-scaling-stroke，缩放时保持屏幕粗细 */
+.atlas__scene * {
+  vector-effect: non-scaling-stroke;
+}
+
+.atlas__ring {
+  fill: none;
+  stroke: #1c1e26;
+  stroke-width: 1;
+}
+
+.atlas__heliopause {
+  fill: none;
+  stroke: #3a3150;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+
+.atlas__ring-label {
+  fill: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-anchor: middle;
+  dominant-baseline: text-after-edge;
+}
+
+.atlas__ring-label--helio {
+  fill: #8c7bb8;
+  dominant-baseline: text-before-edge;
+}
+
+.atlas__orbit {
+  fill: none;
+  stroke: #2a2d38;
+  stroke-width: 1;
+}
+
+.atlas__sun {
+  fill: #ffd27a;
+  filter: drop-shadow(0 0 6px #ffb347);
+}
+
+.atlas__route-future {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.32;
+}
+
+.atlas__route-past {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.atlas__route--v1 path {
+  stroke: var(--v1);
+}
+
+.atlas__route--v2 path {
+  stroke: var(--v2);
+  stroke-dasharray: 7 5;
+}
+
+.atlas__route.is-dimmed,
+.atlas__probe.is-dimmed,
+.atlas__event.is-dimmed {
+  opacity: 0.14;
+}
+
+.atlas__event {
+  stroke: var(--canvas);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.atlas__event--v1 {
+  fill: var(--v1);
+}
+
+.atlas__event--v2 {
+  fill: var(--v2);
+}
+
+.atlas__event.is-selected {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.atlas__planet {
+  cursor: pointer;
+}
+
+.atlas__planet[data-planet-body="earth"] {
+  cursor: default;
+}
+
+.atlas__planet.is-selected circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.atlas__label {
+  fill: var(--ink-muted);
+  font-size: var(--label-size);
+  paint-order: stroke;
+  stroke: var(--canvas);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.atlas__planet.is-selected .atlas__label {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.atlas__probe--v1 path {
+  fill: var(--v1);
+}
+
+.atlas__probe--v2 path {
+  fill: var(--v2);
+}
+
+.atlas__probe--v1 .atlas__label {
+  fill: var(--v1);
+}
+
+.atlas__probe--v2 .atlas__label {
+  fill: var(--v2);
+}
+
+.atlas__probe.is-before-launch {
+  display: none;
+}
+
+.atlas__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-height: min(82svh, 820px);
+  padding: var(--space-lg);
+  overflow-y: auto;
+  background: var(--surface-1);
+}
+
+.atlas__clock-label {
+  display: block;
+  margin: 0;
+  color: var(--ink-subtle);
+  font-size: 12px;
+}
+
+.atlas__date {
+  margin: var(--space-xxs) 0 var(--space-xs);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas__clock input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary-hover);
+}
+
+.atlas__clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.atlas__dist {
+  display: flex;
+  gap: var(--space-md);
+  margin: 0;
+  text-align: right;
+}
+
+.atlas__dist dt {
+  color: var(--ink-subtle);
+  font-size: 11px;
+}
+
+.atlas__dist dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas__dist div:first-child dd {
+  color: var(--v1);
+}
+
+.atlas__dist div:last-child dd {
+  color: var(--v2);
+}
+
+.atlas__probes {
+  margin: 0;
+}
+
+.atlas__info {
+  min-height: 132px;
+  padding: var(--space-md);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.atlas__info h3 {
+  margin: 0 0 var(--space-xs);
+  padding: 0;
+  font-size: 17px;
+}
+
+.atlas__info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.atlas__info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin-top: var(--space-sm) !important;
+}
+
+.atlas__subhead {
+  margin: 0 0 calc(var(--space-sm) * -1);
+  padding: 0;
+  color: var(--ink-subtle);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.atlas__events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.atlas__events li + li {
+  margin-top: 0;
+}
+
+.atlas-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-xs);
+  width: 100%;
+  padding: 6px var(--space-xs) 6px var(--space-md);
+  border: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.atlas-event::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.atlas-event--v1::before {
+  background: var(--v1);
+}
+
+.atlas-event--v2::before {
+  border: 1.5px solid var(--v2);
+  background: var(--canvas);
+}
+
+.atlas-event time {
+  color: var(--ink-subtle);
+  font-family: var(--font-mono);
+}
+
+.atlas-event:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.atlas-event[aria-pressed="true"] {
+  background: var(--surface-4);
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--ink);
+}
+
+.atlas-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.atlas-chart__grid {
+  stroke: var(--hairline);
+}
+
+.atlas-chart__tick {
+  fill: var(--ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.atlas-chart__line {
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.atlas-chart__line--v1 {
+  stroke: var(--v1);
+}
+
+.atlas-chart__line--v2 {
+  stroke: var(--v2);
+  stroke-dasharray: 5 3;
+}
+
+.atlas-chart__cursor {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.atlas__table {
+  font-size: 12px;
+}
+
+.atlas__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--space-md) max(var(--space-lg), calc((100vw - var(--content)) / 2 + var(--space-lg)));
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-subtle);
+  font-size: 13px;
+}
+
+/* 土星分岔：两条航线各占一侧，用探测器颜色的竖线区分 */
+.fork {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin: var(--space-lg) 0;
+}
+
+.fork__branch {
+  padding-left: var(--space-lg);
+  border-left: 2px solid var(--v1);
+}
+
+.fork__branch--v2 {
+  border-left: 2px dashed var(--v2);
+}
+
+.fork__branch h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+@media (max-width: 1024px) {
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlas__stage {
+    min-height: 68svh;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .atlas__panel {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .atlas__stage {
+    min-height: 72svh;
+  }
+
+  .atlas__overlay {
+    top: var(--space-md);
+    left: var(--space-md);
+    right: var(--space-md);
+  }
+
+  .atlas__overlay h2 {
+    font-size: 26px;
+  }
+
+  .atlas__legend {
+    bottom: 64px;
+    left: var(--space-md);
+  }
+
+  .atlas__zoom {
+    right: var(--space-md);
+    bottom: var(--space-md);
+  }
+
+  .atlas__panel {
+    padding: var(--space-md);
+  }
+
+  .atlas-event {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .fork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ========== 15. 响应式与减少动态 ========== */
 @media (max-width: 1024px) {
   .grid--3,
@@ -1617,6 +3084,12 @@ fieldset.is-invalid {
     margin: 0 calc(var(--space-lg) * -1);
     padding: 0 var(--space-md) var(--space-xs);
     overflow-x: auto;
+  }
+
+  .sound-toggle {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-lg);
   }
 
   .site-nav a {
@@ -1703,58 +3176,6 @@ fieldset.is-invalid {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-  }
-
-  /* 减少动态：取消长滚动段，静帧在上，全部字幕按普通流排在下方 */
-  .flight {
-    height: auto;
-  }
-
-  .flight__sticky {
-    position: relative;
-    height: auto;
-    overflow: visible;
-  }
-
-  .flight__stage {
-    position: relative;
-    height: 72vh;
-  }
-
-  .flight__overlay {
-    position: static;
-    display: block;
-    padding: var(--space-lg) 0 var(--space-xxl);
-    background: var(--canvas);
-  }
-
-  .flight__captions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: var(--space-md);
-    min-height: 0;
-    margin-top: var(--space-lg);
-  }
-
-  .caption,
-  .caption--final {
-    position: static;
-    max-width: none;
-    border-color: var(--hairline);
-    background: var(--surface-1);
-    text-align: left;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  .caption--final h2 {
-    font-size: 22px;
-  }
-
-  .flight__shade,
-  .flight__progress {
-    display: none;
   }
 
   .signal-demo__dot {

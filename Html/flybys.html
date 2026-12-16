@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>飞掠年表 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -38,11 +42,73 @@
       <p>1977 年夏天，两艘旅行者号相隔半个月发射。它们一起飞过木星和土星，在土星附近分道扬镳：1 号为了近距离观测土卫六改变航向，向北离开了行星轨道面；2 号借土星的引力转向天王星，再飞往海王星。</p>
     </header>
 
-    <figure class="figure figure--diagram route-map">
-      <img src="images/routes.svg" width="960" height="420"
-        alt="航线示意图：两条航线都经过木星和土星。实线的 1 号在土星之后向上离开行星轨道面，虚线的 2 号继续经过天王星和海王星">
-      <figcaption>两条航线示意图，未按比例绘制。实线与圆点表示旅行者 1 号，虚线与菱形表示旅行者 2 号。年份为飞掠年份。</figcaption>
-    </figure>
+    <noscript><p class="notice">交互航线图需要 JavaScript。下方的飞掠列表和侧视示意图不需要脚本，可以直接阅读。</p></noscript>
+
+    <section class="atlas" id="atlas" aria-labelledby="atlas-title" hidden>
+      <div class="atlas__stage">
+        <svg class="atlas__svg" id="atlas-svg" role="img" aria-labelledby="atlas-title atlas-desc"></svg>
+        <div class="atlas__overlay">
+          <h2 id="atlas-title">星际航线图</h2>
+          <p id="atlas-desc" class="atlas__desc">俯视太阳系，从 1977 年到 2018 年。拖动地图平移；用右下角按钮、双指，或按住 Ctrl / ⌘ 滚动来缩放。</p>
+        </div>
+        <div class="atlas__zoom" role="group" aria-label="缩放航线图">
+          <button class="btn btn--small" type="button" data-atlas-zoom="in" aria-label="放大">＋</button>
+          <button class="btn btn--small" type="button" data-atlas-zoom="out" aria-label="缩小">－</button>
+          <button class="btn btn--small" type="button" data-atlas-zoom="reset">复位</button>
+          <span class="atlas__zoom-level" id="atlas-zoom"></span>
+        </div>
+        <p class="atlas__hint" id="atlas-hint" hidden>按住 Ctrl 或 ⌘ 再滚动，可以缩放航线图</p>
+        <ul class="atlas__legend">
+          <li class="atlas__legend-v1">1 号 · 实线</li>
+          <li class="atlas__legend-v2">2 号 · 虚线</li>
+          <li>圆点 · 飞掠与关键事件</li>
+        </ul>
+      </div>
+
+      <div class="atlas__panel">
+        <div class="atlas__clock">
+          <label for="atlas-time" class="atlas__clock-label">任务时间</label>
+          <p class="atlas__date" id="atlas-date" aria-live="polite"></p>
+          <input type="range" id="atlas-time" min="0" max="15052" step="1" aria-describedby="atlas-date">
+          <div class="atlas__clock-row">
+            <button class="btn btn--small" type="button" id="atlas-play" aria-pressed="false">播放航程</button>
+            <dl class="atlas__dist">
+              <div><dt>1 号距太阳</dt><dd id="atlas-dist-v1"></dd></div>
+              <div><dt>2 号距太阳</dt><dd id="atlas-dist-v2"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="atlas__probes chip-group" role="group" aria-label="显示哪条航线">
+          <button class="chip" type="button" data-atlas-probe="all" aria-pressed="true">比较两条</button>
+          <button class="chip" type="button" data-atlas-probe="v1" aria-pressed="false">只看 1 号</button>
+          <button class="chip" type="button" data-atlas-probe="v2" aria-pressed="false">只看 2 号</button>
+        </div>
+
+        <div class="atlas__info" aria-live="polite">
+          <h3 id="atlas-info-title"></h3>
+          <p id="atlas-info-body"></p>
+          <p class="atlas__info-links" id="atlas-info-links"></p>
+        </div>
+
+        <h3 class="atlas__subhead">任务事件</h3>
+        <ol class="atlas__events" id="atlas-events"></ol>
+
+        <h3 class="atlas__subhead">两条航线比较：到太阳的距离（AU）</h3>
+        <svg class="atlas-chart" id="atlas-compare" role="img" aria-label="折线图：两艘探测器到太阳的距离随时间增长，1 号始终更远，2012 年约 121.6 AU 时越过日球层顶，2 号 2018 年约 119 AU 时越过"></svg>
+        <table class="atlas__table">
+          <caption class="visually-hidden">两条航线的关键数据</caption>
+          <thead><tr><th scope="col">项目</th><th scope="col">1 号</th><th scope="col">2 号</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">发射</th><td>1977-09-05</td><td>1977-08-20</td></tr>
+            <tr><th scope="row">飞掠行星</th><td>木星、土星</td><td>木星、土星、天王星、海王星</td></tr>
+            <tr><th scope="row">越过日球层顶</th><td>2012-08-25 · 约 121.6 AU</td><td>2018-11-05 · 约 119 AU</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="atlas__note">示意星图：行星位置按 JPL 平均轨道根数近似计算；角度为日心黄经，距离按平方根压缩（图上标出的圆圈是真实距离）。航线是发射点与各飞掠点之间的平滑连线，最后一次飞掠后按 NASA 公布的离开方向外推，并非精确轨道。1 号最终向黄道面北侧飞去、2 号向南侧，俯视图里看不出这个高度差，见下方侧视示意图。</p>
+    </section>
 
     <section class="section--tight" aria-labelledby="list-title">
       <h2 id="list-title">按探测器和行星查找</h2>
@@ -86,19 +152,24 @@
 
     <section class="section--tight" aria-labelledby="why-title">
       <h2 id="why-title">为什么在土星分开</h2>
-      <div class="grid grid--2">
-        <div class="panel">
+      <figure class="figure figure--diagram route-map" id="route-static">
+        <img src="images/routes.svg" width="960" height="420"
+          alt="航线示意图：两条航线都经过木星和土星。实线的 1 号在土星之后向上离开行星轨道面，虚线的 2 号继续经过天王星和海王星">
+        <figcaption>侧视示意图，未按比例绘制：俯视的航线图看不出高度差，这张图画出 1 号在土星之后向上离开行星轨道面。实线与圆点表示旅行者 1 号，虚线与菱形表示旅行者 2 号，年份为飞掠年份。</figcaption>
+      </figure>
+      <div class="fork">
+        <div class="fork__branch fork__branch--v1">
           <h3>1 号：选择土卫六</h3>
           <p>土卫六是太阳系里唯一有浓厚大气的卫星。为了从近处穿过它的背面，1 号的航线被土星引力向北弯折，离开了行星所在的平面，此后不再经过其他行星。</p>
           <a class="link-more" href="pages/saturn.html#v1">读土星详情</a>
         </div>
-        <div class="panel">
+        <div class="fork__branch fork__branch--v2">
           <h3>2 号：保留“大旅行”</h3>
           <p>木星、土星、天王星、海王星大约每 175 年才排成一次这样的位置。2 号飞过土星的位置经过计算，正好被甩向天王星，后来又飞到海王星。</p>
           <a class="link-more" href="pages/uranus.html">读天王星详情</a>
         </div>
       </div>
-      <p class="small muted">资料：NASA Science《<a href="https://science.nasa.gov/mission/voyager/planetary-voyage/" target="_blank" rel="noopener noreferrer">Planetary Voyage</a>》《<a href="https://science.nasa.gov/mission/voyager/fact-sheet/" target="_blank" rel="noopener noreferrer">Voyager Fact Sheet</a>》。</p>
+      <p class="small muted">资料：NASA Science《<a href="https://science.nasa.gov/mission/voyager/planetary-voyage/" target="_blank" rel="noopener noreferrer">Planetary Voyage</a>》《<a href="https://science.nasa.gov/mission/voyager/fact-sheet/" target="_blank" rel="noopener noreferrer">Voyager Fact Sheet</a>》；行星位置：JPL《<a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener noreferrer">Approximate Positions of the Planets</a>》。</p>
     </section>
   </main>
 
@@ -110,6 +181,11 @@
     </div>
   </footer>
 
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/orbits.js" defer></script>
   <script src="js/flybys.js" defer></script>
+  <script src="js/routemap.js" defer></script>
 </body>
 </html>

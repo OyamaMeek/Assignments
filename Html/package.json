@@ -6,9 +6,10 @@
   "type": "module",
   "scripts": {
     "models": "node tools/prepare-models.mjs",
-    "build": "esbuild src/flight.js --bundle --platform=browser --format=iife --loader:.glb=binary --target=es2020 --define:__FLIGHT_DEBUG__=false --outfile=js/flight.bundle.js",
-    "build:debug": "esbuild src/flight.js --bundle --platform=browser --format=iife --loader:.glb=binary --target=es2020 --define:__FLIGHT_DEBUG__=true --outfile=.work/debug/flight.bundle.js",
+    "build": "esbuild src/main.js --bundle --platform=browser --format=iife --loader:.glb=binary --target=es2020 --define:__FLIGHT_DEBUG__=false --outfile=js/flight.bundle.js",
+    "build:debug": "esbuild src/main.js --bundle --platform=browser --format=iife --loader:.glb=binary --target=es2020 --define:__FLIGHT_DEBUG__=true --outfile=.work/debug/flight.bundle.js",
     "cover": "node tools/export-cover.mjs",
+    "icons": "node tools/export-icons.mjs",
     "test": "node --test tests/"
   },
   "license": "UNLICENSED",
@@ -20,6 +21,7 @@
     "esbuild": "0.28.2",
     "gltf-validator": "2.0.0-dev.3.10",
     "playwright-core": "1.66.0",
+    "sharp": "0.35.6",
     "three": "0.187.0"
   }
 }
