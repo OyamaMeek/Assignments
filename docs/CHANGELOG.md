@@ -303,6 +303,6 @@
   - 提交 `c9722a6`：29 个文件 (+5823 / -886)
   - 本次：`Html/css/style.css` (+958 / -5)、`Html/tests/features.test.mjs` (+310 / -0)、`Html/js/viewer.js` (+309)、`Html/js/postcard.js` (+316)、`Html/js/find-earth.js` (+199)、`Html/js/scale.js` (+170)、`Html/404.html` (+52)、`Html/signals.html` (+63)、`Html/js/gallery.js` (+43 / -37)、`Html/about.html` (+30 / -3)、`Html/pages/*.html`、`Html/gallery.html`、`Html/letter.html`、`Html/js/data.js`、`Html/js/letter.js`、`Html/js/signals.js`、`Html/js/site.js`、`Html/tests/site.test.mjs`、`memory/agents.md`、`memory/progress.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`c9722a6 feat: 首页三维拆解、交互航线图与全站故事路线基础`；`68e6bb9 feat: 影像展墙、沉浸式查看器、寻找地球、宇宙尺度、明信片导出与降级页`
 
 ---
