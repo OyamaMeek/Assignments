@@ -136,3 +136,27 @@
 - **Git 提交**：`62610c5 docs: 记录按 Linear DESIGN.md 重写全站样式与同步画布的任务`
 
 ---
+
+## [2026-12-16 10:20] 按 Apple DESIGN.md 改为亮色 Bento 风格并同步画布
+
+- **需求/问题描述**：
+  > 拉取 getdesign 的 Apple DESIGN.md，参考 Apple 软件功能页的亮色体系重写 `Html/css/style.css` 并同步画布：删除发光绿点胶囊、首屏表盘、品牌占位方块和带框字号按钮；浅灰画布、白卡片柔光阴影、Apple 蓝胶囊按钮与带“>”的文字链接、毛玻璃吸顶导航、首页中段纯黑红线区块配柔和渐变标题；首屏居中大标题下接 24px 圆角“AI 回答核验对照”展示框；Bento 场景卡片与淡底深字状态标签；表格只用 `#d2d2d7` 细横线；纯离线系统字体栈。
+
+- **实际实现的功能与改动**：
+  - [规范来源]：getdesign MCP `get_design` 返回 Apple 条目完整 DESIGN.md（slug `apple`，免费条目）。用户指定的色值、阴影、渐变标题优先于规范（规范本身禁止卡片阴影和渐变）。
+  - [样式表]：`Html/css/style.css` 重写为 1210 行、17 节；新增 `.nav-toggle`、`.link-more`、`.showcase` 与 `.compare` 系列、`.card--wide`、`.band-dark` 与 `.redline` 系列、`.field__check`；删除 `.brand__mark`、`.brand__tagline`、`.eyebrow`、`.btn--ghost`。浅灰底上的小字链接与次按钮改用规范 text-link 色 `#0066cc`（`#0071e3` 在 `#f5f5f7` 上 4.31:1，未达 4.5:1），主按钮保持 `#0071e3`，悬停加深到 `#0066cc`；中文正文行高 1.6、字距 0。734px 以下导航取消吸顶，避免换行后遮挡正文。
+  - [画布]：重绘 `project/Main.dc.html`：纯文字品牌、无框字号切换、居中首屏与核验对照展示框（虚构文献用“示例教育研究”等明显的占位名称）、Bento 场景卡片、纯黑红线区块、细横线表格、五步自查与表单、组件状态对照；画板高度 3400 → 4800。
+  - [测试/验证]：先改写 `fixture.html` 与 `fixture-checks.js`，在旧 Linear 样式表上 86 项失败；重写后 Chrome 无头模式 1440 宽与 375 宽共 190 项全部通过，含 24 组对比度（最低 4.66:1）。脚本比对画布所有色值、阴影、渐变均与样式表一致，已删除元素无残留。未截图、未做视觉检查（用户未要求）；未在真实页面上验证（14 个页面不在工作区）。
+  - [需求截断]：用户消息在“二、必须死守的课程红线 1. 纯离线可用”之后中断，其余课程要求沿用上一任务的条目。
+
+- **涉及文件**：
+  - `Html/css/style.css`（1071 行 → 1210 行，本地保留，不提交）
+  - `Html/.work/fixture.html`、`fixture-checks.js`（本地检查工具，不提交）
+  - 画布 `project/Main.dc.html`、`project/canvas.json`（版本 `1797387623-e8b8`）
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+  - `context/2026/12/16/10-20-45/对话.md`
+
+- **Git 提交**：待提交
+
+---
