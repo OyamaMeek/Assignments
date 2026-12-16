@@ -112,3 +112,27 @@
 - **Git 提交**：`9e13323 docs: 记录删除《智学有界》网站文件与相关记忆的任务`
 
 ---
+
+## [2026-12-16 10:09] 按 Linear DESIGN.md 重写全站样式表并同步画布
+
+- **需求/问题描述**：
+  > 从 getdesign 拉取 Linear 的 DESIGN.md 作为全站视觉基准，重写 `Html/css/style.css`，保留页面结构与交互类名；满足离线、四类选择器注释、导航 `inline-block`、relative/absolute 角标、图片自适应、大字号/隐藏/校验状态类等要求；同步更新画布「智学有界 全站样式设计」。
+
+- **实际实现的功能与改动**：
+  - [规范来源]：getdesign MCP `get_design` 返回 Linear 条目完整 DESIGN.md（slug `linear.app`，免费条目）。
+  - [前置情况]：`Html/` 目录为空，14 个页面与旧样式表均不在工作区，无法核对首页引用路径和页面中已有类名；按用户给出的路径新建 `Html/css/style.css`，未生成页面。
+  - [样式表]：1071 行，16 节。色值、字号、字距、圆角、间距、断点均取自 DESIGN.md；标题用 em 以便 `.text-large` 同步放大；文件头列出全部类名。与规范不同的三处：主按钮悬停文字改深色（白字在 `#828fff` 上仅 2.9:1）；焦点框去掉 50% 透明度；规范未覆盖的校验与状态色取其 Known Gaps 提到的产品标签色（`#27a644`、`#eb5757`、`#f2c94c`），角标文字保持中性灰、只给圆点着色。中文长段落行高放宽到 1.75。
+  - [画布]：重绘 `project/Main.dc.html`，去掉全部渐变、首屏网格纹和刻度盘装饰，导航、标题、按钮、卡片、筛选、表格、自查、表单改用与样式表相同的数值；新增“组件状态对照”区块展示按钮、导航、筛选、输入框的各状态；画板高度 2480 → 3400。
+  - [测试/验证]：先写 `Html/.work/check-style.sh`，样式表缺失时失败；首次运行发现校验边框被 `:not()` 选择器覆盖，修正后 Chrome 无头模式 1440 宽与 375 宽（iframe）共 110 项全部通过。脚本比对画布所有色值均出现在样式表中，画布无渐变。未截图、未打开画布做视觉检查（用户未要求视觉验证）；未在真实的 14 个页面上验证（页面不在工作区）。
+
+- **涉及文件**：
+  - `Html/css/style.css` (+1071 / -0，本地保留，不提交)
+  - `Html/.work/check-style.sh`、`fixture.html`、`narrow.html`、`fixture-checks.js`（本地检查工具，不提交）
+  - 画布 `project/Main.dc.html`、`project/canvas.json`（版本 `1797386957-e214`）
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+  - `context/2026/12/16/10-09-31/对话.md`
+
+- **Git 提交**：待提交
+
+---
