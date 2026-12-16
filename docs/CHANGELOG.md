@@ -185,3 +185,24 @@
 - **Git 提交**：`b358deb docs: 记录按 Plan 重做深空来信网站的任务`
 
 ---
+
+## [2026-12-16 12:15] 重新设计《深空来信》页头品牌标识
+
+- **需求/问题描述**：
+  > 删除页头蓝紫色圆点，参考航天任务徽标语言，从旅行者号的碟形天线、机身和细长桁架提取轮廓，设计 26–32px 单色白色原创 SVG Logo，重新设计「深空来信」字标，统一应用到 14 个页面，不改动首页三维与其他功能。
+
+- **实际实现的功能与改动**：
+  - [图形标识]：新建 `images/brand-mark.svg`（viewBox 32×32，单色 `#f7f8f8`）：碟形天线用椭圆内凹作负空间，上方副反射器与两根支架；机身为倒角梯形，两条竖向接缝；磁强计桁架 45° 伸向左下，用虚线分段表示桁架节，末端横向传感器；右侧短杆连接三段 RTG。
+  - [字标与组合]：`.brand` 改为 inline-flex 组合，标识 28px；`.brand__name` 15px、字重 500、字距 0.32em（右侧用负外边距抵消末字字距），左侧 1px 细线分隔，悬停时细线提亮。删除 `.brand__mark` 圆点样式。
+  - [页面]：14 个页面的页头改为 `<img class="brand__mark" alt="">` + `<span class="brand__name">`，`pages/` 下使用 `../images/` 路径；首页三维、动画和其他脚本未改动。
+  - [测试/验证]：新增站点测试“14 个页面使用同一个旅行者号 SVG 标识与字标”，修改前因结构不符失败，修改后通过；`npm run build`、`npm run build:debug` 成功，`node --test tests/` 24 项全部通过；`xmllint` 校验 SVG 格式正确。未截图、未做视觉检查（用户未要求）。
+
+- **涉及文件**：
+  - `Html/images/brand-mark.svg`（新增 15 行）、`Html/css/style.css`、14 个页面、`Html/tests/site.test.mjs`（+33 行）（本地保留，不提交）
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+  - `context/2026/12/16/12-15-29/对话.md`
+
+- **Git 提交**：待提交
+
+---
