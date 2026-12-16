@@ -5,7 +5,9 @@
 - `cd Python && python3 -m unittest -v tests.test_word_helper` 全部通过（两项练习测试显示 expected failure）。
 - 源文件 100～200 行；从其他工作目录用管道输入实际运行，数据文件生成在脚本旁。
 
-## 智学有界全站样式
+## 深空来信
 
-- `bash Html/.work/check-style.sh` 全部通过：样式表无 `@import`、无 `http(s)` 资源；四类选择器注释齐全；Chrome 无头模式在 1440 宽与 375 宽（`narrow.html` 内 iframe）加载 `Html/.work/fixture.html`，核对 Apple 亮色色值、毛玻璃导航、纯文字品牌与无框字号切换、导航 `ul` 非 flex 且各 `li` 为 `inline-block` 同行、展示框与 Bento 卡片、标签定位与配色、渐变只用于红线标题、表格细横线、图片等比缩放、隐藏类、大字号类、校验类、24 组文字对比度 ≥ 4.5:1、375 宽无横向滚动。
-- 画布核对：导航、标题、按钮、表格、表单状态的色值与尺寸和 `style.css` 一致。
+- `cd Html && npm run build && npm run build:debug && node --test tests/` 全部通过（23 项）。
+- `tests/choreography.test.mjs`：按真实模型顶点（`tests/helpers/voyager-geometry.mjs` 读取 `src/models/voyager.glb`）检查七种画面比例下全程不出框、全景占据主要视野、近景段机身实体覆盖率（按短边正方形计 0% > 3.5%、20% > 2.2%、35% > 1.5%）、不穿入土星、35%/55%/终点构图、开场衔接、±25° 绕看。
+- `tests/site.test.mjs`：14 页 `file://` 打开无控制台错误、无失败请求、无远程请求，站内链接、锚点、资源均存在；375 宽无横向滚动；六个交互的计数、计算、校验边界、键盘操作；三维开场、暂停、滚动、拖动回弹、按钮绕看；减少动态；不支持 WebGL 2 的回退。
+- 模型更新后重新运行 `npm run models`（gltf-validator 0 错误）和 `npm run cover`。

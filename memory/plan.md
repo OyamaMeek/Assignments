@@ -4,9 +4,10 @@
 
 依据 `Python/Plan.md` 第 7 节提示词 01 交付含两项加分的可运行初稿：`Python/src/word_helper.py`（`load_vocab`、`load_review`/`save_review`、`get_level`/`pick_words`、`ask_word`、`practice`、`main`）、`Python/src/README.md`、`Python/tests/test_word_helper.py`。留给学生的两处练习（T03 大小写、T10 多轮汇总）用 `unittest.expectedFailure` 标出。
 
-## 智学有界全站样式（`Html/css/style.css`）
+## 深空来信（`Html/`，2026-12-16 按 `Html/Plan.md` 重做）
 
-- 视觉基准（2026-12-16 起）：getdesign 的 Apple 条目（slug `apple`，页面 https://getdesign.md/apple/design-md），参考 Apple 软件功能页的亮色 Bento 版式。用户指定值优先于规范：画布 `#f5f5f7`、白卡片无边框加柔光阴影、主文字 `#1d1d1f`、辅助 `#6e6e73`、按钮 `#0071e3` 全圆角胶囊、毛玻璃吸顶导航 `rgba(255,255,255,0.8)` + `blur(12px)`、首页中段纯黑“幻觉与核验红线”区块配柔和渐变标题、展示框 24px 圆角、表格 `#d2d2d7` 细横线、字体栈 `-apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif`。
-- 浅灰底上的小字链接与次按钮用 `#0066cc`（`#0071e3` 在 `#f5f5f7` 上仅 4.3:1）；按钮悬停加深到 `#0066cc`。状态色：成功 `#137333`/`#e8f5ec`、提醒 `#8a5300`/`#fff3dc`、错误 `#d70015`/`#fdecec`。
-- 14 个页面当前不在工作区；类名以 `style.css` 文件头的类名清单为准，画布「智学有界 全站样式设计」（slug `f14174a3-7f8b-4e12-b084-b59ea967b129`）按同一组数值绘制。
-- 课程考点：四类选择器注释、导航 `ul` 非 flex 且 `li` 为 `inline-block`、`.card` relative 与 `.card__badge` absolute、`img` 自适应、`.text-large`、`.is-hidden`、`.field.is-valid`/`.is-invalid` 与 `.form-msg--success`/`--error`。
+- 14 个页面：根目录 `index`、`flybys`、`gallery`、`signals`、`letter`、`about`；`pages/` 下 jupiter、saturn、uranus、neptune、earth-moon、pale-blue-dot、dsn、heliopause。身份信息保留【姓名待填】等占位。
+- 视觉：Linear DESIGN.md（画布 `#010102`、卡片 `#0f1011`、分隔线 `#23252a`、强调 `#5e6ad2`），`css/style.css` 一份样式表。
+- 六个课程交互：`js/home.js`（回望年份切换）、`flybys.js`（两条件筛选）、`gallery.js`（网格与资料表同步）、`signals.js`（光行时）、`letter.js`（回信校验与本地明信片，全局 `checkLetter`）、`notes.js`（说明面板展开收起）。
+- 首页三维：`src/choreography.js` 是纯函数镜头编排（土星在原点，探测器沿五个关键点飞行，0/35/55/75/100% 关键镜头，按画面比例调整视角与后拉）；`src/flight.js` 负责渲染、开场、漂移、拖动、暂停、可见性与减少动态。0% 镜头在天线侧上方，让仪器长杆朝远处缩短，机身实体占满画面。
+- 资源：NASA 六张照片在 `images/`，两份 NASA 模型经 `tools/prepare-models.mjs` 处理到 `src/models/`；封面 `images/flyby-cover.webp` 由 `tools/export-cover.mjs` 从同一场景导出。
