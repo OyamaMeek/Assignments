@@ -92,3 +92,23 @@
 - **Git 提交**：`7464e26 docs: 记录生成《智学有界》首页的任务`
 
 ---
+
+## [2026-12-16 09:56] 删除《智学有界》网站的全部本地文件与相关记忆
+
+- **需求/问题描述**：
+  > 用户对首页效果不满意，要求删除 HTML 相关的全部内容（选择删除整个 `Html/` 目录）以及有关记忆。
+
+- **实际实现的功能与改动**：
+  - [删除文件]：用 `trash` 把整个 `Html/` 目录移到废纸篓，包括 NANFU 参考规范与截图、`site/` 下样式表和首页文件、`.work/` 下的检查脚本、测试页、参考站源码和 `node_modules`。这些文件不在 Git 中。
+  - [删除记忆]：删除 `memory/agents.md`、`plan.md`、`progress.md`、`verify.md` 中静态网站的整节内容；保留“`Html/` 只在本地处理”的提交规则。`~/.claude` 自动记忆目录为空，无需处理。
+  - [测试/验证]：`ls` 确认仓库根目录已无 `Html/`；`git status` 只显示 `memory/`、`docs/`、`context/` 的改动。
+
+- **涉及文件**：
+  - `Html/`（整个目录移到废纸篓，本地文件，不在 Git 中）
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+  - `context/2026/12/16/09-56-37/对话.md`
+
+- **Git 提交**：待提交
+
+---
