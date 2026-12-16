@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飞掠年表 · 深空来信</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img class="brand__mark" src="images/brand-mark.svg" alt="" width="32" height="32"><span class="brand__name">深空来信</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="flybys.html" aria-current="page">飞掠年表</a></li>
+          <li><a href="gallery.html">影像档案</a></li>
+          <li><a href="signals.html">深空信号</a></li>
+          <li><a href="letter.html">写封回信</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li><span aria-current="page">飞掠年表</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <p class="eyebrow">问题一 · 它飞过哪里？</p>
+      <h1>两艘探测器，六次行星飞掠</h1>
+      <p>1977 年夏天，两艘旅行者号相隔半个月发射。它们一起飞过木星和土星，在土星附近分道扬镳：1 号为了近距离观测土卫六改变航向，向北离开了行星轨道面；2 号借土星的引力转向天王星，再飞往海王星。</p>
+    </header>
+
+    <figure class="figure figure--diagram route-map">
+      <img src="images/routes.svg" width="960" height="420"
+        alt="航线示意图：两条航线都经过木星和土星。实线的 1 号在土星之后向上离开行星轨道面，虚线的 2 号继续经过天王星和海王星">
+      <figcaption>两条航线示意图，未按比例绘制。实线与圆点表示旅行者 1 号，虚线与菱形表示旅行者 2 号。年份为飞掠年份。</figcaption>
+    </figure>
+
+    <section class="section--tight" aria-labelledby="list-title">
+      <h2 id="list-title">按探测器和行星查找</h2>
+      <div class="filters">
+        <fieldset>
+          <legend>探测器</legend>
+          <div class="chip-group" id="probe-filter">
+            <button class="chip" type="button" data-probe="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-probe="v1" aria-pressed="false">旅行者 1 号</button>
+            <button class="chip" type="button" data-probe="v2" aria-pressed="false">旅行者 2 号</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>行星</legend>
+          <div class="chip-group" id="planet-filter">
+            <button class="chip" type="button" data-planet="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-planet="jupiter" aria-pressed="false">木星</button>
+            <button class="chip" type="button" data-planet="saturn" aria-pressed="false">土星</button>
+            <button class="chip" type="button" data-planet="uranus" aria-pressed="false">天王星</button>
+            <button class="chip" type="button" data-planet="neptune" aria-pressed="false">海王星</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <p class="result-count" id="flyby-count" aria-live="polite">共 <strong>6</strong> 次飞掠</p>
+
+      <ol class="flyby-list" id="flyby-list">
+        <li class="card flyby"><time datetime="1979-03">1979 年 3 月</time><div><h3>木星 · 旅行者 1 号</h3><p>木卫一边缘向外升起的喷发羽流</p></div><a class="link-more" href="pages/jupiter.html#v1">详情</a><span class="card__badge card__badge--v1">1 号</span></li>
+        <li class="card flyby"><time datetime="1979-07">1979 年 7 月</time><div><h3>木星 · 旅行者 2 号</h3><p>第二次飞掠如何继续观察卫星与行星环</p></div><a class="link-more" href="pages/jupiter.html#v2">详情</a><span class="card__badge card__badge--v2">2 号</span></li>
+        <li class="card flyby"><time datetime="1980-11">1980 年 11 月</time><div><h3>土星 · 旅行者 1 号</h3><p>近距离观测土卫六与后续航向的关系</p></div><a class="link-more" href="pages/saturn.html#v1">详情</a><span class="card__badge card__badge--v1">1 号</span></li>
+        <li class="card flyby"><time datetime="1981-08">1981 年 8 月</time><div><h3>土星 · 旅行者 2 号</h3><p>B 环的辐条和通往天王星的航线</p></div><a class="link-more" href="pages/saturn.html#v2">详情</a><span class="card__badge card__badge--v2">2 号</span></li>
+        <li class="card flyby"><time datetime="1986-01">1986 年 1 月</time><div><h3>天王星 · 旅行者 2 号</h3><p>明亮背景前的暗环轮廓</p></div><a class="link-more" href="pages/uranus.html#v2">详情</a><span class="card__badge card__badge--v2">2 号</span></li>
+        <li class="card flyby"><time datetime="1989-08">1989 年 8 月</time><div><h3>海王星 · 旅行者 2 号</h3><p>大暗斑附近的亮云与随后对海卫一的观测</p></div><a class="link-more" href="pages/neptune.html#v2">详情</a><span class="card__badge card__badge--v2">2 号</span></li>
+      </ol>
+
+      <div class="empty-state" id="flyby-empty" hidden>
+        <p id="flyby-empty-text">没有符合条件的飞掠记录。</p>
+        <button class="btn" type="button" id="flyby-clear">清除筛选条件</button>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="why-title">
+      <h2 id="why-title">为什么在土星分开</h2>
+      <div class="grid grid--2">
+        <div class="panel">
+          <h3>1 号：选择土卫六</h3>
+          <p>土卫六是太阳系里唯一有浓厚大气的卫星。为了从近处穿过它的背面，1 号的航线被土星引力向北弯折，离开了行星所在的平面，此后不再经过其他行星。</p>
+          <a class="link-more" href="pages/saturn.html#v1">读土星详情</a>
+        </div>
+        <div class="panel">
+          <h3>2 号：保留“大旅行”</h3>
+          <p>木星、土星、天王星、海王星大约每 175 年才排成一次这样的位置。2 号飞过土星的位置经过计算，正好被甩向天王星，后来又飞到海王星。</p>
+          <a class="link-more" href="pages/uranus.html">读天王星详情</a>
+        </div>
+      </div>
+      <p class="small muted">资料：NASA Science《<a href="https://science.nasa.gov/mission/voyager/planetary-voyage/" target="_blank" rel="noopener noreferrer">Planetary Voyage</a>》《<a href="https://science.nasa.gov/mission/voyager/fact-sheet/" target="_blank" rel="noopener noreferrer">Voyager Fact Sheet</a>》。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>深空来信 · 《网页与网站开发基础》期末大作业 · B 方向「科技与未来」</p>
+      <p>作者：【姓名待填】 · 学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+      <p>照片与三维模型来自 NASA/JPL，逐项出处见 <a href="about.html#credits">关于本站</a>。</p>
+    </div>
+  </footer>
+
+  <script src="js/flybys.js" defer></script>
+</body>
+</html>

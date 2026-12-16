@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于本站 · 深空来信</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img class="brand__mark" src="images/brand-mark.svg" alt="" width="32" height="32"><span class="brand__name">深空来信</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="flybys.html">飞掠年表</a></li>
+          <li><a href="gallery.html">影像档案</a></li>
+          <li><a href="signals.html">深空信号</a></li>
+          <li><a href="letter.html">写封回信</a></li>
+          <li><a href="about.html" aria-current="page">关于本站</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li><span aria-current="page">关于本站</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <p class="eyebrow">B 方向 · 科技与未来 · 航天深空</p>
+      <h1>关于《深空来信》</h1>
+      <p>本站是《网页与网站开发基础》期末大作业，以旅行者号为专题，用两张回望地球的照片串起一段航程。</p>
+    </header>
+
+    <nav class="toc panel" aria-label="本页目录">
+      <ul>
+        <li><a href="#idea">选题与立意</a></li>
+        <li><a href="#sitemap">站点地图</a></li>
+        <li><a href="#team">分工</a></li>
+        <li><a href="#credits">资料与素材署名</a></li>
+      </ul>
+    </nav>
+
+    <section class="section--tight reading" id="idea" aria-labelledby="idea-title">
+      <h2 id="idea-title">选题与立意</h2>
+      <p>航天深空的题材很多，我选了旅行者号，因为它留下了两张能直接对比的照片：1977 年刚出发时，地球和月球还能同框；1990 年在约 60 亿千米外回望，地球只剩光带里的一个亮点。两张照片之间，是一段飞过木星、土星、天王星和海王星的旅程。</p>
+      <p>网站沿三个问题组织：它飞过哪里，它看到了什么，地球怎样收到它发回的信。首页的三维飞掠负责开场，其余页面以 NASA 的原始照片和图注为主，尽量让读者自己从照片里找到证据。</p>
+      <p>我想传达的很简单：照片里那个小点，就是我们所有人共同生活的地方。</p>
+    </section>
+
+    <section class="section--tight" id="sitemap" aria-labelledby="sitemap-title">
+      <h2 id="sitemap-title">站点地图</h2>
+      <p class="muted">共 14 页：首页 1 页，栏目 5 页，内容详情 8 页。</p>
+      <div class="sitemap panel">
+        <ul>
+          <li><a href="index.html">深空来信（首页）</a>
+            <ul>
+              <li><a href="flybys.html">飞掠年表</a>
+                <ul>
+                  <li><a href="pages/jupiter.html">木卫一边缘的喷泉（木星）</a></li>
+                  <li><a href="pages/saturn.html">从土星分开的两条航线（土星）</a></li>
+                  <li><a href="pages/uranus.html">暗环为什么看得见（天王星）</a></li>
+                  <li><a href="pages/neptune.html">大暗斑上方的亮云（海王星）</a></li>
+                </ul>
+              </li>
+              <li><a href="gallery.html">影像档案</a>
+                <ul>
+                  <li><a href="pages/earth-moon.html">同框的地球和月球</a></li>
+                  <li><a href="pages/pale-blue-dot.html">光带里的地球</a></li>
+                </ul>
+              </li>
+              <li><a href="signals.html">深空信号</a>
+                <ul>
+                  <li><a href="pages/dsn.html">地球如何接收照片</a></li>
+                  <li><a href="pages/heliopause.html">相机关机后的发现</a></li>
+                </ul>
+              </li>
+              <li><a href="letter.html">写封回信</a></li>
+              <li><a href="about.html">关于本站</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section--tight" id="team" aria-labelledby="team-title">
+      <h2 id="team-title">分工</h2>
+      <p class="muted">本作品由 1 人独立完成。单人提交需以任课教师确认为准。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>工作内容与承担者</caption>
+          <thead>
+            <tr><th scope="col">工作内容</th><th scope="col">承担者</th><th scope="col">说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">选题策划与页面结构</th><td>【姓名待填】</td><td>确定三个问题和 14 页结构</td></tr>
+            <tr><th scope="row">资料整理与正文</th><td>【姓名待填】</td><td>核对 NASA 资料页的日期、距离和图注</td></tr>
+            <tr><th scope="row">三维飞掠场景</th><td>【姓名待填】</td><td>模型处理、镜头与滚动控制、离线打包</td></tr>
+            <tr><th scope="row">HTML / CSS / JS</th><td>【姓名待填】</td><td>全站页面、样式表与六组交互</td></tr>
+            <tr><th scope="row">测试</th><td>【姓名待填】</td><td>离线打开、交互用例、窄屏与键盘操作</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+    </section>
+
+    <section class="section--tight" id="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">资料与素材署名</h2>
+      <div class="compare">
+        <div class="panel">
+          <h3>原始影像</h3>
+          <p class="small">旅行者号相机拍摄、NASA 发布的照片。站内只缩放显示，不裁切、不叠加标注。</p>
+        </div>
+        <div class="panel">
+          <h3>三维演示与自绘示意图</h3>
+          <p class="small">首页飞掠用 NASA 三维模型制作，镜头、距离和时间都经过压缩，不是真实影像。两张 SVG 示意图为本站自绘，未按比例绘制。</p>
+        </div>
+      </div>
+
+      <h3>照片（6 张）</h3>
+      <div class="table-wrap table-wrap--wide">
+        <table>
+          <caption>旅行者号原始影像</caption>
+          <thead>
+            <tr><th scope="col">标题</th><th scope="col">编号与原始链接</th><th scope="col">署名</th><th scope="col">本地文件</th><th scope="col">使用页面</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Crescent Earth and Moon</th><td><a href="https://science.nasa.gov/photojournal/crescent-earth-and-moon/" target="_blank" rel="noopener noreferrer">PIA00013</a></td><td>NASA/JPL</td><td><code>images/earth-moon.jpg</code></td><td>首页、影像档案、同框的地球和月球</td></tr>
+            <tr><th scope="row">Io – Volcanic Eruption</th><td><a href="https://science.nasa.gov/photojournal/io-volcanic-eruption/" target="_blank" rel="noopener noreferrer">PIA00373</a></td><td>NASA/JPL</td><td><code>images/io.jpg</code></td><td>影像档案、木星详情</td></tr>
+            <tr><th scope="row">Saturn’s B-ring</th><td><a href="https://science.nasa.gov/photojournal/saturns-b-ring/" target="_blank" rel="noopener noreferrer">PIA02274</a></td><td>NASA/JPL</td><td><code>images/saturn.jpg</code></td><td>影像档案、土星详情</td></tr>
+            <tr><th scope="row">Rings of Uranus</th><td><a href="https://science.nasa.gov/photojournal/rings-of-uranus-2/" target="_blank" rel="noopener noreferrer">PIA01985</a></td><td>NASA/JPL</td><td><code>images/uranus.jpg</code></td><td>影像档案、天王星详情</td></tr>
+            <tr><th scope="row">Neptune</th><td><a href="https://science.nasa.gov/photojournal/neptune-3/" target="_blank" rel="noopener noreferrer">PIA02210</a></td><td>NASA/JPL</td><td><code>images/neptune.jpg</code></td><td>影像档案、海王星详情</td></tr>
+            <tr><th scope="row">Pale Blue Dot Revisited (2020)</th><td><a href="https://science.nasa.gov/resource/voyager-pale-blue-dot-download/" target="_blank" rel="noopener noreferrer">PIA23645</a></td><td>NASA/JPL-Caltech</td><td><code>images/pale-blue-dot.jpg</code></td><td>首页、影像档案、光带里的地球</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三维模型与示意图</h3>
+      <div class="table-wrap table-wrap--wide">
+        <table>
+          <caption>首页三维场景与自绘图</caption>
+          <thead>
+            <tr><th scope="col">名称</th><th scope="col">来源</th><th scope="col">署名</th><th scope="col">处理方式</th><th scope="col">使用页面</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Voyager Probe (B)</th><td><a href="https://science.nasa.gov/3d-resources/voyager-probe-b/" target="_blank" rel="noopener noreferrer">NASA 3D Resources</a></td><td>NASA/Michael D. Carbajal</td><td>用 glTF Transform 解开 Draco 压缩，保留贴图，打包进 <code>js/flight.bundle.js</code></td><td>首页</td></tr>
+            <tr><th scope="row">Saturn 3D Model</th><td><a href="https://science.nasa.gov/resource/saturn-3d-model/" target="_blank" rel="noopener noreferrer">NASA Science</a></td><td>NASA Visualization Technology Applications and Development (VTAD)</td><td>保留球体与环带材质，打包进 <code>js/flight.bundle.js</code></td><td>首页</td></tr>
+            <tr><th scope="row">首屏封面</th><td>由上面两个模型在同一三维场景中渲染</td><td>三维演示，模型来自 NASA</td><td>构建时导出 <code>images/flyby-cover.webp</code></td><td>首页</td></tr>
+            <tr><th scope="row">两条航线示意图</th><td>本站自绘</td><td>【姓名待填】</td><td><code>images/routes.svg</code>，未按比例绘制</td><td>飞掠年表</td></tr>
+            <tr><th scope="row">信号传播示意图</th><td>本站自绘</td><td>【姓名待填】</td><td><code>images/signal-path.svg</code>，未按比例绘制</td><td>地球如何接收照片</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>文字资料</h3>
+      <ul>
+        <li><a href="https://science.nasa.gov/mission/voyager/fact-sheet/" target="_blank" rel="noopener noreferrer">NASA Science：Voyager Fact Sheet</a></li>
+        <li><a href="https://science.nasa.gov/mission/voyager/planetary-voyage/" target="_blank" rel="noopener noreferrer">NASA Science：Planetary Voyage</a></li>
+        <li><a href="https://science.nasa.gov/mission/voyager/instruments/" target="_blank" rel="noopener noreferrer">NASA Science：Voyager Instruments</a></li>
+        <li><a href="https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/" target="_blank" rel="noopener noreferrer">NASA Science：Voyager 1’s Pale Blue Dot</a></li>
+        <li><a href="https://science.nasa.gov/svs/revisiting-the-pale-blue-dot-at-30/" target="_blank" rel="noopener noreferrer">NASA SVS：Revisiting the Pale Blue Dot at 30</a></li>
+        <li><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/" target="_blank" rel="noopener noreferrer">NASA Science：Basics of Space Flight，第 6 章</a></li>
+        <li><a href="https://www.nasa.gov/directorates/somd/space-communications-navigation-program/what-is-the-deep-space-network/" target="_blank" rel="noopener noreferrer">NASA：What is the Deep Space Network?</a></li>
+        <li><a href="https://science.nasa.gov/missions/voyager-program/nasas-voyager-2-probe-enters-interstellar-space/" target="_blank" rel="noopener noreferrer">NASA Science：NASA’s Voyager 2 Probe Enters Interstellar Space</a></li>
+        <li><a href="https://science.nasa.gov/mission/voyager/frequently-asked-questions/" target="_blank" rel="noopener noreferrer">NASA Science：Voyager Frequently Asked Questions</a></li>
+      </ul>
+
+      <h3>技术与第三方库</h3>
+      <ul>
+        <li>three.js（MIT 许可）：三维渲染与 glTF 模型读取</li>
+        <li>glTF Transform、draco3dgltf、glTF Validator：构建时处理与校验模型</li>
+        <li>esbuild：把源码、模型和 three.js 打包成一个本地脚本</li>
+      </ul>
+      <p class="small muted">外部链接只供读者主动查阅，网站本身断网也能完整运行。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>深空来信 · 《网页与网站开发基础》期末大作业 · B 方向「科技与未来」</p>
+      <p>作者：【姓名待填】 · 学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+      <p>照片与三维模型来自 NASA/JPL，逐项出处见 <a href="about.html#credits">关于本站</a>。</p>
+    </div>
+  </footer>
+</body>
+</html>
