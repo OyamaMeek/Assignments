@@ -43,13 +43,19 @@
     </header>
 
     <div class="split">
-      <form class="form panel" id="letter-form" novalidate aria-describedby="letter-privacy">
-        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。页面不收集邮箱或其他联系方式。</p>
+      <form class="form panel" id="letter-form" aria-describedby="letter-privacy">
+        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。邮箱只用于本页检查格式，不会出现在明信片上，也不会被保存。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。</p>
 
         <div class="field">
           <label for="sender">署名</label>
-          <input type="text" id="sender" name="sender" required maxlength="20" autocomplete="off" aria-describedby="sender-hint">
-          <p class="field__hint" id="sender-hint">1 至 20 个字符，首尾空格不计。</p>
+          <input type="text" id="sender" name="sender" required minlength="1" maxlength="20" pattern=".*\S.*" title="署名为 1 至 20 个字符，不能全部是空白" autocomplete="off" aria-describedby="sender-hint">
+          <p class="field__hint" id="sender-hint">1 至 20 个字符，不能全部是空白，首尾空格不计。</p>
+        </div>
+
+        <div class="field">
+          <label for="email">邮箱</label>
+          <input type="email" id="email" name="email" required maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="请填写完整的邮箱地址，格式为“用户名@域名”，域名中带点号" autocomplete="off" aria-describedby="email-hint">
+          <p class="field__hint" id="email-hint">格式为“用户名@域名”，域名中带点号，只在本页检查格式。</p>
         </div>
 
         <div class="field">
@@ -89,7 +95,7 @@
         </div>
 
         <div class="field">
-          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我知道这张明信片只在本机生成，不会上传或发送</label>
+          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我确认这张明信片仅在本地预览，不会上传或发送</label>
         </div>
 
         <p class="form-msg form-msg--error" id="letter-msg" role="alert" hidden></p>

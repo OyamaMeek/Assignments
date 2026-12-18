@@ -929,6 +929,7 @@ tbody th {
 }
 
 input[type="text"],
+input[type="email"],
 input[type="date"],
 select,
 textarea {
@@ -985,6 +986,13 @@ textarea:disabled {
 .field.is-invalid select,
 .field.is-invalid textarea,
 fieldset.is-invalid {
+  border-color: var(--error);
+}
+
+/* 原生校验拦截提交后标红；单独成组，避免不支持 :user-invalid 的浏览器丢弃整条规则 */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
   border-color: var(--error);
 }
 
@@ -4098,8 +4106,11 @@ html.has-viewer {
   }
 
   .postcard__stamp {
-    position: static;
-    margin-bottom: var(--space-md);
+    top: var(--space-md);
+    right: var(--space-md);
+    width: 64px;
+    height: 64px;
+    font-size: 10px;
   }
 
   .postcard__to {

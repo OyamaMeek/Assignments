@@ -306,3 +306,27 @@
 - **Git 提交**：`c9722a6 feat: 首页三维拆解、交互航线图与全站故事路线基础`；`68e6bb9 feat: 影像展墙、沉浸式查看器、寻找地球、宇宙尺度、明信片导出与降级页`
 
 ---
+
+## [2026-12-18 23:24] 写封回信：原生表单校验、邮箱字段与定位布局
+
+- **需求/问题描述**：
+  > letter.html 承担表单、原生校验、盒模型和定位考点：语义化布局；ul/li/a 导航 inline-block；表单保留 text、email、date、radio、select、color、textarea、checkbox 与 submit/reset；label[for] 关联；去掉 novalidate，用 required、minlength、maxlength、pattern 实现真正生效的原生校验；署名 1 至 20 个字符且不能全为空白，正文 15 至 300 个字符；保留 JS 业务校验与明信片预览；明信片 relative + 邮戳 absolute；Flex/Grid 适配不同宽度。
+
+- **实际实现的功能与改动**：
+  - [表单]：去掉 `novalidate`；署名加 `minlength="1"`、`pattern=".*\S.*"`；新增邮箱字段（`type="email"`、`required`、`maxlength="254"`、要求域名带点号的 `pattern`），只用于本页校验，不写进明信片；勾选框文字改为“仅在本地预览”；隐私说明改为说明邮箱的用途。
+  - [脚本]：原生校验通过后才触发 `submit`，`letter.js` 继续判断探测器与航程是否匹配、去掉首尾空白后的长度；新增邮箱检查；原生校验拦截时（`invalid` 事件）撤下上一次的业务提示。
+  - [样式]：邮箱输入沿用文本框样式；`:user-invalid` 单独成组标红；768px 以下邮戳不再改为 `static`，保持 `position: absolute` 并缩小为 64px，仍盖在明信片画面右上角。导航 `li` 的 `inline-block` 与 `.split` 两栏 Grid（窄屏单栏）原已满足要求。
+  - [测试/验证]：`npm run build`、`npm run build:debug` 成功；`node --test tests/` 39 项全部通过。回信测试改为先检查原生拦截（空表单不触发 submit、焦点落在署名、全空白署名与无后缀邮箱为 `patternMismatch`、14 字正文 `tooShort`、未勾选确认被拦截），再检查原生通过后的业务校验（1 号与天王星冲突、原始长度 17 但去空白后 13 字的正文），并在 1440 与 375 宽度下检查明信片 `relative`、邮戳 `absolute` 且位于画面内、Grid 两栏与单栏。测试在实现之后编写；第一次全量运行时“残留示例文字”检查拦下了提示中的 example.com，已改为“用户名@域名”。未做截图检查（未要求）。
+
+- **涉及文件**：
+  - `Html/letter.html` (+11 / -5)
+  - `Html/js/letter.js` (+8 / -1)
+  - `Html/css/style.css` (+13 / -2)
+  - `Html/tests/site.test.mjs` (+80 / -8)
+  - `Html/tests/features.test.mjs` (+1 / -0)
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

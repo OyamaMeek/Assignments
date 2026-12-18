@@ -235,6 +235,7 @@ test("明信片：每组探测器与航程画面不同，用户点击后在本�
     const requests = [];
     page.on("request", (r) => requests.push(r.url()));
     await page.fill("#sender", "测试读者");
+    await page.fill("#email", "reader@example.com");
     await page.fill("#letter-date", "2026-12-16");
     await page.fill("#message", "你好，旅行者 2 号，海王星的亮云真好看。");
     await page.check("#local-only");

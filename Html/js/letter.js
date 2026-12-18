@@ -36,7 +36,7 @@ function checkLetter(probe, topic, message) {
   return problem ? problem.message : "";
 }
 
-const FIELD_IDS = { sender: "sender", letterDate: "letter-date", probe: "probe-v1", topic: "topic", message: "message", localOnly: "local-only" };
+const FIELD_IDS = { sender: "sender", email: "email", letterDate: "letter-date", probe: "probe-v1", topic: "topic", message: "message", localOnly: "local-only" };
 
 function fieldContainer(name) {
   return name === "probe"
@@ -79,6 +79,7 @@ function findFormProblem(form) {
   if (sender.length < 1 || sender.length > SENDER_MAX) {
     return { field: "sender", message: `请填写署名，去掉首尾空格后为 1 至 ${SENDER_MAX} 个字符。` };
   }
+  if (!form.elements.email.checkValidity()) return { field: "email", message: "请填写完整的邮箱地址，格式为“用户名@域名”，域名中带点号。" };
   if (!form.elements.letterDate.checkValidity()) return { field: "letterDate", message: "请选择写信日期。" };
   const letterProblem = findLetterProblem(form.elements.probe.value, form.elements.topic.value, form.elements.message.value);
   if (letterProblem) return letterProblem;
@@ -104,6 +105,11 @@ function showPostcard(form) {
   document.getElementById("preview-empty").hidden = true;
   document.getElementById("preview-msg").hidden = false;
   window.playSoundCue?.("arrive");
+}
+
+// 原生校验拦截时不会触发 submit，先撤下上一次业务校验留下的提示，避免与浏览器气泡指向不同字段
+function handleLetterInvalid() {
+  clearErrors();
 }
 
 function handleLetterSubmit(event) {
@@ -146,6 +152,7 @@ function restoreLetterChoice(form) {
 
 const letterForm = document.getElementById("letter-form");
 restoreLetterChoice(letterForm);
+letterForm.addEventListener("invalid", handleLetterInvalid, true);
 letterForm.addEventListener("submit", handleLetterSubmit);
 letterForm.addEventListener("input", handleLetterInput);
 letterForm.addEventListener("change", handleLetterInput);
