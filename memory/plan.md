@@ -37,3 +37,11 @@
 - 原生约束通过后才触发 `submit`，`letter.js` 继续做原生约束表达不了的业务判断：探测器与航程是否对得上、去掉首尾空白后的长度。两层按顺序执行，互不冲突。
 - 字段顺序：署名、邮箱、日期、探测器、任务片段、邮戳颜色、正文、确认勾选。邮箱只参与本页校验，不写进明信片，不保存不发送。
 - 明信片 `.postcard` 为 `position: relative`，邮戳 `.postcard__stamp` 在所有宽度下都用 `position: absolute` 盖在画面右上角（窄屏缩小尺寸）；表单与预览用 `.split` Grid 两栏，窄屏单栏。
+
+## 关于本站 · 2026-12-18 图片、链接、表格与普通流考点
+
+- 结构保持 `header.site-header`（含统一 `nav.site-nav`）、`main`、`footer.site-footer`；标题层级 h1 → h2（各节）→ h3（小节）。
+- 选题立意节加入 h3「两次回望」与 `.about-photos` Grid：两个 `figure.figure.figure--photo`，分别用 `images/earth-moon.jpg`（1977-09-18）与 `images/pale-blue-dot.jpg`（1990-02-14，2020 重制版）相对路径 `<img>`，具体 alt，`figcaption` 带拍摄信息、站内详情页链接与 NASA 原始链接；640px 以下单栏。
+- 立意正文用站内链接指向四个栏目，站外链接指向 NASA Science Voyager 任务页与 JPL Voyager 官网；资料列表加入 JPL 官网。
+- 站点地图保持 ul/li 嵌套；分工表与素材表保持 caption/thead/tbody 与 `scope`，素材表的“使用页面”补上关于本站。
+- 正文其余部分为普通文档流；宽表格沿用 `.table-wrap` 的 `overflow-x: auto` 与 `.table-wrap--wide table { min-width: 760px }`。

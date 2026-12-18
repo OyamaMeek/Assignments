@@ -300,6 +300,85 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   await context.close();
 });
 
+test("关于本站：语义结构、两张回望照片、站内外链接、嵌套站点地图与表格", async () => {
+  const { page, context, problems } = await openPage("about.html");
+  await page.waitForLoadState("load");
+  const info = await page.evaluate(() => {
+    const idea = document.getElementById("idea");
+    const figures = [...idea.querySelectorAll(".about-photos > figure")].map((f) => {
+      const img = f.querySelector("img");
+      return {
+        src: img.getAttribute("src"),
+        loaded: img.complete && img.naturalWidth > 0,
+        alt: img.alt,
+        caption: f.querySelector(":scope > figcaption")?.textContent.trim() ?? "",
+        links: [...f.querySelectorAll("figcaption a")].map((a) => a.getAttribute("href")),
+      };
+    });
+    const hrefs = [...idea.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    const headings = [...document.querySelectorAll("main h1, main h2, main h3")].map((h) => h.tagName);
+    return {
+      landmarks: ["body > header", "body > header nav.site-nav", "body > main", "body > footer"].map((s) => !!document.querySelector(s)),
+      h1: document.querySelectorAll("main h1").length,
+      firstHeading: headings[0],
+      ideaH3: idea.querySelectorAll("h3").length,
+      figures,
+      hrefs,
+      sitemapDepth: document.querySelectorAll("#sitemap ul ul ul li").length,
+      tables: [...document.querySelectorAll("#team table, #credits table")].map((t) => ({
+        parts: ["caption", "thead", "tbody"].every((s) => t.querySelector(s)),
+        scopes: [...t.querySelectorAll("th")].every((th) => th.getAttribute("scope") === (th.closest("thead") ? "col" : "row")),
+      })),
+      external: [...document.querySelectorAll('main a[href^="https://"]')].map((a) => new URL(a.href).hostname),
+    };
+  });
+  assert.deepEqual(info.landmarks, [true, true, true, true]);
+  assert.equal(info.h1, 1);
+  assert.equal(info.firstHeading, "H1");
+  assert.ok(info.ideaH3 >= 1, "选题立意需要 h3 小标题");
+  assert.deepEqual(info.figures.map((f) => f.src), ["images/earth-moon.jpg", "images/pale-blue-dot.jpg"]);
+  for (const f of info.figures) {
+    assert.ok(f.loaded, `${f.src} 未加载`);
+    assert.ok(f.alt.length >= 20, `${f.src} 的 alt 过短：${f.alt}`);
+    assert.ok(f.caption.length > 0, `${f.src} 缺少 figcaption`);
+  }
+  assert.ok(info.figures[0].caption.includes("1977"));
+  assert.ok(info.figures[1].caption.includes("1990"));
+  assert.ok(info.figures[0].links.includes("pages/earth-moon.html"));
+  assert.ok(info.figures[1].links.includes("pages/pale-blue-dot.html"));
+  for (const href of ["flybys.html", "gallery.html", "signals.html", "letter.html"]) {
+    assert.ok(info.hrefs.includes(href), `选题立意缺少站内链接 ${href}`);
+  }
+  assert.ok(info.hrefs.some((h) => /^https:\/\/science\.nasa\.gov\//.test(h)), "选题立意缺少 NASA 链接");
+  assert.ok(info.hrefs.some((h) => /^https:\/\/voyager\.jpl\.nasa\.gov\//.test(h)), "选题立意缺少 JPL 链接");
+  assert.ok(info.external.includes("voyager.jpl.nasa.gov"));
+  assert.ok(info.sitemapDepth >= 8, "站点地图应为三层嵌套列表");
+  assert.ok(info.tables.length >= 3);
+  for (const t of info.tables) assert.deepEqual(t, { parts: true, scopes: true });
+
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await page.evaluate(() => {
+      const grid = getComputedStyle(document.querySelector("#idea .about-photos"));
+      const wrap = document.querySelector("#credits .table-wrap--wide");
+      return {
+        display: grid.display,
+        columns: grid.gridTemplateColumns.split(" ").length,
+        wrapOverflow: getComputedStyle(wrap).overflowX,
+        wrapScrolls: wrap.scrollWidth > wrap.clientWidth,
+        pageWidth: document.documentElement.scrollWidth,
+      };
+    });
+    assert.equal(layout.display, "grid");
+    assert.equal(layout.columns, width === 1440 ? 2 : 1, `宽度 ${width}`);
+    assert.equal(layout.wrapOverflow, "auto");
+    if (width === 375) assert.ok(layout.wrapScrolls, "窄屏宽表应在容器内横向滚动");
+    assert.ok(layout.pageWidth <= width, `宽度 ${width} 页面横向溢出 ${layout.pageWidth}`);
+  }
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
 test("影像解读：说明面板可用 Enter 和空格展开收起", async () => {
   for (const path of ["pages/earth-moon.html", "pages/pale-blue-dot.html"]) {
     const { page, context, problems } = await openPage(path);

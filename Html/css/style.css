@@ -1822,6 +1822,29 @@ html.motion-reduce .flight__progress,
   font-size: 16px;
 }
 
+.about-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 var(--space-xl);
+}
+
+.about-photos .figure {
+  margin: 0;
+}
+
+.about-photos figcaption a {
+  display: inline-block;
+  margin-top: var(--space-xxs);
+}
+
+@media (max-width: 640px) {
+  .about-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .sitemap ul {
   list-style: none;
   padding-left: 1.2em;

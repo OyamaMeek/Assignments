@@ -330,3 +330,25 @@
 - **Git 提交**：`99cacaa feat: 回信表单启用原生校验并新增邮箱字段`
 
 ---
+
+## [2026-12-18 23:31] 关于本站：两张回望照片、站内外链接与表格考点
+
+- **需求/问题描述**：
+  > about.html 承担图片、链接、表格、列表和普通流布局考点：header/nav/main/footer 语义布局与统一导航；h1/h2/h3 层级；保留选题立意、站点地图、分工、资料与素材署名；选题立意加入 1977 年地月合影与 1990 年暗淡蓝点两张照片（相对路径 img、具体 alt、figure + figcaption）；站内链接到影像详情页和其他栏目；站外链接到 NASA、JPL；ul/li 嵌套站点地图；分工表与素材表使用 caption/thead/tbody/th/td 并正确设置 scope；正文普通文档流，图片对比区可用 Grid，宽表格窄屏下容器内横向滚动。
+
+- **实际实现的功能与改动**：
+  - [选题立意]：新增 h3「两次回望」和 `.about-photos` 区域，两个 `figure` 分别用 `images/earth-moon.jpg`、`images/pale-blue-dot.jpg`，alt 描述画面内容，figcaption 写明拍摄日期与距离，附详情页链接（`pages/earth-moon.html`、`pages/pale-blue-dot.html`）和 NASA 原始图链接（PIA00013、PIA23645）。立意正文给飞掠年表、影像档案、深空信号、写封回信加站内链接，并加入 NASA Science 旅行者号任务页与 JPL 旅行者号网站（`https://voyager.jpl.nasa.gov/`，已用 curl 确认返回 200）两个站外链接。
+  - [资料与素材署名]：照片表中两张照片的“使用页面”补上关于本站；文字资料列表加入 JPL 旅行者号网站。
+  - [样式]：`.about-photos` 为两列 Grid，640px 以下单栏；其余正文保持普通文档流。原有的语义结构、统一导航、三层嵌套站点地图、表格的 caption/thead/tbody 与 `scope`、`.table-wrap` 的 `overflow-x: auto` 已满足要求，未改动。
+  - [测试/验证]：先写 about 测试并运行，确认失败于“选题立意需要 h3 小标题”；实现后该测试通过。测试检查 header/nav/main/footer、单个 h1、两张图片按相对路径加载成功且 alt 与 figcaption 完整、站内与 NASA/JPL 链接、站点地图三层嵌套、三张表的结构与 scope、1440 宽两列与 375 宽单列、375 宽时素材表在容器内横向滚动且页面无横向溢出。`node --test tests/` 40 项全部通过。未做截图检查（未要求）；没有运行 HTML 校验器。
+
+- **涉及文件**：
+  - `Html/about.html` (+28 / -3)
+  - `Html/css/style.css` (+23 / -0)
+  - `Html/tests/site.test.mjs` (+79 / -0)
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
+  - `docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

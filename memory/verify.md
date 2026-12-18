@@ -22,3 +22,7 @@
 ### 2026-12-18 回信原生校验
 
 - `cd Html && node --test tests/` 全部通过；回信测试覆盖：空表单提交被原生校验拦截（不触发 submit、焦点在署名、`validity.valueMissing`）；纯空格署名 `patternMismatch`；邮箱缺少域名点号 `patternMismatch`；原生通过后 JS 仍拦截错误组合与去空白后不足 15 字的正文；完整填写生成明信片；重置清空。
+
+### 2026-12-18 关于本站
+
+- `cd Html && node --test tests/` 全部通过；新增 about 测试覆盖：header/nav/main/footer 与 h1/h2/h3 层级；#idea 中两个 figure 用相对路径加载两张照片（naturalWidth > 0）、alt 非空且具体、有 figcaption；站内链接到两个详情页与四个栏目；站外链接到 nasa.gov 与 jpl.nasa.gov；站点地图三层嵌套 ul；两张表的 th 都有 scope；1440 宽图片区为两列 Grid、375 宽为单列；375 宽时素材宽表在 `.table-wrap` 内横向滚动且页面无横向滚动。
