@@ -327,6 +327,6 @@
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`99cacaa feat: 回信表单启用原生校验并新增邮箱字段`
 
 ---
