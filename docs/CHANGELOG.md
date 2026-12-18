@@ -349,6 +349,6 @@
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
   - `docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`1d77040 feat: 关于本站加入两张回望照片与 NASA/JPL 链接`
 
 ---
